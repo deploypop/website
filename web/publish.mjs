@@ -9,6 +9,7 @@ const here=path=>new URL(path,import.meta.url)
 const out=process.env.DEPLOYPOP_WEB_OUT?pathToFileURL(resolve(process.env.DEPLOYPOP_WEB_OUT)+'/'):here('../dist/site/')
 const fonts=['geist','manrope','jetbrains-mono','notosanssc','notoserifsc']
 const assets=new Map([
+ ['google-login.png','art/google-login.png'],['github.svg','art/github.svg'],['wechat.svg','art/wechat.svg'],
  ['logo.png','art/logo.png'],['picnic.png','art/picnic.png'],
  ['mountain-minute.jpg','art/samples/mountain-minute.jpg'],['sunset-pace.jpg','art/samples/sunset-pace.jpg'],['pour-notes.jpg','art/samples/pour-notes.jpg'],['harbour-colours.jpg','art/samples/harbour-colours.jpg'],...fonts.map(name=>[name+'.woff2','fonts/'+name+'.woff2'])
 ])
@@ -24,7 +25,7 @@ const used=new Map()
 let html=readFileSync(here('../dist/DeployPop-Website.html'),'utf8')
 for(const [name,source] of assets){
  const bytes=readFileSync(here(source))
- const type=({png:'image/png',jpg:'image/jpeg',mp4:'video/mp4',woff2:'font/woff2'})[name.split('.').pop()]
+ const type=({svg:'image/svg+xml',png:'image/png',jpg:'image/jpeg',mp4:'video/mp4',woff2:'font/woff2'})[name.split('.').pop()]
  const data='data:'+type+';base64,'+bytes.toString('base64')
  // The picnic illustration is optional on pages that use the running sample.
  if(!html.includes(data)){if(name==='picnic.png')continue;throw Error('Missing asset: '+name)}

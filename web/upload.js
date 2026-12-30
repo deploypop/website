@@ -4,6 +4,10 @@ const el=id=>document.getElementById(id)
 const hasPublishService=location.origin==='https://hello.apps.deploypop.com'||
  document.querySelector('meta[name="deploypop-web"][content="enabled"]')!==null
 const messages={
+ logoutFailed:['尚未确认退出。请刷新后核对登录状态。','Sign-out was not confirmed. Reload to check your session.'],
+ popup:['请允许打开登录窗口，或使用邮箱登录。','Allow the sign-in window or use email.'],
+ cancelled:['已取消授权，可以重新选择登录方式。','Sign-in cancelled. Choose a method to try again.'],
+ oauth:['授权未完成或账号已绑定。请重试或使用邮箱登录。','Authorization failed or the account is already linked. Retry or use email.'],
  invalid_label:['请输入 3–32 位小写字母、数字或短横线，以字母开头，不能以短横线结尾或连续使用。平台名称已保留。','Use 3–32 lowercase letters, digits or single hyphens. Start with a letter and end with a letter or digit. Platform names are reserved.'],
  name_taken:['这个名字已被使用，请换一个。','This name is taken. Choose another.'],
  noteCopied:['文案和链接已复制。','Message and link copied.'],
@@ -138,6 +142,8 @@ let chosen,account,key='',busy=false,phase='',submitted=false,pollTimer,attempt=
 const visible=(id,on)=>{el(id).hidden=!on}
 function stage(next){
  phase=next
+ visible('fileProviders',next==='signIn'&&!fileLink)
+ visible('fileLink',next==='signIn'&&!!fileLink)
  for(const id of ['signIn','verify','consent','progress','offline','shared'])visible(id,id===next)
  visible('otherEmail',['verify','consent'].includes(next))
  visible('retry',false)
@@ -225,6 +231,10 @@ async function select(roots){
   visible('review',true)
   el('reviewTitle').focus({preventScroll:true})
   window.scrollTo({top:0,behavior:'instant'})
+  if(hasPublishService){
+   const restored=await resume('publish').catch(()=>null)
+   if(restored)acceptAccount(restored)
+  }
  }catch(e){
   message('fileError',Object.hasOwn(messages,e.message)?e.message:'read')
   visible('skillLink',['project','nodeProject','viteProject'].includes(e.message))
@@ -259,8 +269,8 @@ async function post(op,body={},session=key,extra={}){
  Object.assign(headers,extra)
  if(binary)headers['X-Publish-Public']='yes'
  const polling=op==='progress'||op==='track'
- const res=await fetch('/_publish/'+op,{method:'POST',headers,credentials:'omit',redirect:'error',
-  body:binary?body:JSON.stringify(body),keepalive:op==='close',signal:AbortSignal.timeout(binary?360000:op==='inspect'||op==='review'?125000:45000)})
+ const res=await fetch('/_publish/'+op,{method:'POST',headers,credentials:'same-origin',redirect:'error',
+  body:binary?body:JSON.stringify(body),keepalive:op==='close'||op==='cancel',signal:AbortSignal.timeout(binary?360000:op==='inspect'||op==='review'?125000:45000)})
   .catch(e=>{
    if(polling&&(e.name==='TimeoutError'||e instanceof TypeError))fail('interrupted')
    throw e
@@ -272,7 +282,9 @@ async function post(op,body={},session=key,extra={}){
  if(!res.ok)fail(data.error||'unavailable')
  return data
 }
+let fileLink=''
 function forget(){
+ fileLink=''
  clearTimeout(pollTimer)
  if(key)post('close').catch(()=>{})
  key=''
@@ -306,7 +318,31 @@ el('changeFiles').onclick=()=>{
 }
 window.addEventListener('pagehide',forget)
 window.addEventListener('pageshow',e=>{if(e.persisted&&chosen)reset()})
-el('otherEmail').onclick=()=>{forget();stage('signIn');el('creator').focus()}
+el('otherEmail').onclick=async()=>{
+ if(busy)return
+ lock(true)
+ try{
+  if(account)await logout()
+  forget();stage('signIn');el('creator').focus()
+ }catch(e){message('flowMessage',e.message)}
+ finally{lock(false)}
+}
+el('fileLink').querySelector('button').onclick=()=>{fileLink='';stage('signIn')}
+function acceptAccount(result){
+ fileLink=''
+ account=result
+ if(result.session)key=result.session
+ signedIn(result.email)
+ el('account').textContent=account.email
+ firstName.reset(chosen.pageName)
+ el('useRandom').checked=false
+ el('agree').checked=false
+ visible('firstChoice',true)
+ stage('consent')
+ translate()
+ if(account.quota?.static>=account.quota?.static_limit)message('flowMessage','static_app_limit')
+ else if(account.quota?.apps>=account.quota?.app_limit)message('flowMessage','app_limit')
+}
 el('agree').onchange=()=>lock(false)
 async function auth(op){
  if(busy)return
@@ -314,22 +350,14 @@ async function auth(op){
  message('flowMessage','')
  try{
   if(op==='start'){
-   const data=await post(op,{email:el('creator').value.trim()})
+   const data=await post(op,{email:el('creator').value.trim(),link:fileLink})
    key=data.session
    stage('verify')
   }else if(op==='resend'){
    await post(op)
    message('flowMessage','sent')
   }else{
-   account=await post(op,{code:el('otp').value})
-   el('account').textContent=account.email
-   firstName.reset(chosen.pageName)
-   el('useRandom').checked=false
-   visible('firstChoice',true)
-   stage('consent')
-   translate()
-   if(account.quota?.static>=account.quota?.static_limit)message('flowMessage','static_app_limit')
-   else if(account.quota?.apps>=account.quota?.app_limit)message('flowMessage','app_limit')
+   acceptAccount(await post(op,{code:el('otp').value,remember:true}))
   }
  }catch(e){
   if(e.message==='expired'){forget();stage('signIn')}

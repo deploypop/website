@@ -8,10 +8,11 @@ https://deploypop.com {
 	request_body {
 		max_size 26214400
 	}
+	@public not path /_publish/* /auth/callback/google /auth/callback/github /auth/callback/wechat
+	request_header @public -Cookie
 	reverse_proxy 127.0.0.1:{$DEPLOYPOP_WEB_PORT} {
 		header_up Host deploypop.com
 		header_up X-Real-IP {remote_host}
-		header_up -Cookie
 		header_up -Authorization
 		header_up -X-Deploypop-Probe
 	}

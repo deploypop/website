@@ -76,11 +76,12 @@ const picnic=source.split('<script>')[1].split('picnic(document,')[0]
 // Inline uqr with its MIT notice so QR generation also works offline.
 const qrSource='const makeQR=(()=>{\n/* '+read('vendor/uqr-LICENSE')+' */\n'+read('vendor/uqr-0.1.2.mjs').replace(/^export .*$/m,'return encode')+'\n})();\n'
 const repairs=['repair-model.mjs','repair.mjs','agent-report.mjs','repair-ui.js'].map(name=>read(name).replace(/^import .*$/gm,'').replace(/^export /gm,'')).join('\n')
-const upload=';(()=>{\n'+read('../bridge/files.mjs').replace(/^export /gm,'')+'\n'+read('../bridge/health/diagnostics.mjs').replace(/^export /gm,'')+'\n'+repairs+'\n'+read('upload.js')+'\n'+read('checks.js')+'\n'+qrSource+read('share.js')+'\n'+read('../bridge/health/labels.mjs').replace(/^export /gm,'')+'\n'+read('manage.js')+'\n})();'
+const upload=';(()=>{\n'+read('../bridge/files.mjs').replace(/^export /gm,'')+'\n'+read('../bridge/health/diagnostics.mjs').replace(/^export /gm,'')+'\n'+repairs+'\n'+read('upload.js')+'\n'+read('signin.js')+'\n'+read('checks.js')+'\n'+qrSource+read('share.js')+'\n'+read('../bridge/health/labels.mjs').replace(/^export /gm,'')+'\n'+read('manage.js')+'\n})();'
 const ribbons=Array.from({length:24},(_,i)=>
  '<path d="M380 '+(490+i*3)+' C710 '+(490-i*6)+' 890 '+(-90+i*24)+' 1200 '+(128+i*7)+'"/>').join('')
 const html=format(read('index.html').replace('@ribbons',ribbons).replace('@manage',read('manage.html')).replace('@review',read('upload.html').replace('@success',read('share.html')))).replace(/@shot\(([\w-]+)\)/g,(_,name)=>'data:image/jpeg;base64,'+readFileSync(path('art/samples/'+name+'.jpg')).toString('base64')).replaceAll('@logo',logo).replace('@picnic',art).replace('@download',zip)
- .replace('/*css*/',()=>faces+'\n'+read('style.css')+'\n'+read('upload.css')+'\n'+read('share.css')+'\n'+read('manage.css')+'\n'+read('repair.css')+'\n'+read('../design/spec/tokens.css')+'\n'+read('../design/spec/components.css')+'\n'+read('home.css'))
+ .replace('/*css*/',()=>faces+'\n'+read('style.css')+'\n'+read('upload.css')+'\n'+read('share.css')+'\n'+read('manage.css')+'\n'+read('repair.css')+'\n'+read('../design/spec/tokens.css')+'\n'+read('../design/spec/components.css')+'\n'+read('home.css').replace(/@provider\(([a-z.-]+)\)/g,(_,name)=>
+   'data:image/'+(name.endsWith('.png')?'png':'svg+xml')+';base64,'+readFileSync(path('art/'+name)).toString('base64')))
  .replace('/*js*/',()=> runScript+'const sample='+JSON.stringify(template).replaceAll('<','\\u003c')+';\n'+picnic+format(read('app.js'))+'\n'+format(read('agent.js')).replace('/*guide*/',()=>JSON.stringify(read('../bridge/deploy.md')).replaceAll('<','\\u003c'))+upload)
 writeFileSync(path('../dist/DeployPop-Website.html'),html+'\n<!-- Font licenses\n'+notices+'\n-->\n')
 console.log('DeployPop-Website.html', (html.length/1e6).toFixed(2),'MB')

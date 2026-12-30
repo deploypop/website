@@ -8,7 +8,9 @@
   <div id="deskAuth">
    <span class="deskStamp">@icon(folder)</span>
    <h2 id="deskTitle">{{我的应用|My apps}}</h2>
-   <p>{{首次验证邮箱即免费注册。已有网页？用发布时的邮箱登录。|Verify your email to sign up for free. For existing sites, use the email you published with.}}</p>
+   <p>{{登录或创建免费账号|Sign in or create a free account}}</p>
+   <div id="deskProviders" class="providerChoices"></div>
+   <div id="deskLink" class="linkHint" hidden><span></span> <button type="button">{{取消绑定|Cancel linking}}</button></div>
    <form id="deskEmailForm"><label for="deskEmail">{{邮箱|Email}}</label>
     <input id="deskEmail" placeholder="you@example.com" type="email" autocomplete="email" maxlength="254" required>
     <button class="dp-button" data-variant="primary" data-size="form">{{发送验证码|Send code}} @icon(arrow)</button>
@@ -19,10 +21,13 @@
     <button class="dp-button" data-variant="primary" data-size="form">{{查看我的应用|View my apps}} @icon(arrow)</button>
     <div><button id="deskResend" type="button">{{重新发送|Resend}}</button><button id="deskChange" type="button">{{换一个邮箱|Change email}}</button></div>
    </form>
-   <small>{{关闭后台即退出登录。|Closing this view signs you out.}}</small>
+   <small>{{使用公共电脑时，请在离开前退出登录。|On a shared computer, sign out before leaving.}}</small>
   </div>
   <div id="deskList" hidden>
    <div class="deskLead"><div><h2>{{我的应用|My apps}}</h2><p id="deskIdentity"></p></div><button class="pill hot" id="deskNew">@icon(plus) {{发布新网页|Publish a site}}</button></div>
+   <details id="linkOptions" hidden><summary>{{绑定其他登录方式|Link another sign-in method}}</summary>
+    <div id="linkProviders" class="providerChoices"></div>
+   </details>
    <div id="deskQuota"></div>
    <div class="deskFilters">
     <div id="deskTabs"><button data-tab="all" aria-pressed="true">{{全部|All}}</button><button data-tab="online" aria-pressed="false">{{运行中|Running}}</button><button data-tab="attention" aria-pressed="false">{{需关注|Needs attention}}</button></div>

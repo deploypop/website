@@ -3,6 +3,8 @@
 ```text
 浏览器 ── HTTPS ──┬── GET /             → 静态官网、我的应用
                   ├── GET /deploy       → Agent 手册
+                  ├── GET /auth/callback/{provider} → 同域服务
+                  ├── GET /_publish/identity         → 同域服务
                   └── POST /_publish/*  → 同域服务 ──┐
 本机 Agent → Skill 或临时 CLI → 本机浏览器确认 ──────┴→ 平台 API
                                                         ↓
@@ -11,11 +13,21 @@
 
 ## 官网服务
 
-[启动入口](../bridge/start.mjs) 指定公开目录和站点来源。[同域服务](../bridge/serve.mjs) 只提供指定静态文件及固定操作。官网与原站可共用进程，浏览器按来源隔离。入口保留 Host，移除外部 Cookie、Authorization 和探针头，设置可信客户端地址。写请求核对来源与客户端标记。登录、验证码和会话留在相应渠道，不写入可分享的诊断单。
+[启动入口](../bridge/start.mjs) 指定公开目录和站点来源。[同域服务](../bridge/serve.mjs) 只提供指定静态文件及固定操作。官网与原站可共用进程，浏览器按来源隔离。入口保留 Host，移除外部 Authorization 和探针头，设置可信客户端地址。仅登录回调与同域业务接口接收浏览器 Cookie。静态代理、用户作品和 Agent 手册不接收 Cookie。写请求核对来源与客户端标记。登录、验证码和会话留在相应渠道，不写入可分享的诊断单。
 
 [文件处理](../bridge/files.mjs) 同时供浏览器和服务端校验。浏览器先展示实际文件、大小、遗漏与风险，确认后才上传。服务端再次检查。ZIP 展开限制、文件类型和敏感内容检查不能只依赖 UI。修复建议在 [web/repair.mjs](../web/repair.mjs)，用 `node web/train-repair.mjs --check` 验证合成样本生成的参数。
 
 [控制台](../web/manage.js) 通过 [管理桥接](../bridge/manage.mjs) 查询应用、版本、访问统计与域名设置。暂停保留数据和名额，恢复后等待真实验收。删除和覆盖要显示目标与影响。最近一次尝试、已验收版本和正在服务的版本分别展示。平台核对当前身份、成员、绑定、代次和权限，详见 [Server 资源模型](https://github.com/deploypop/server/blob/main/docs/architecture.md)。
+
+## 官网登录与绑定
+
+拖入网页后选择已配置的账号，授权成功回到原文件清单。未勾选公开时没有上传。关闭「我的应用」、刷新或点「发布新网页」仍使用当前身份。点击退出后，原操作凭据和浏览器会话均失效。
+
+- [登录服务](../bridge/signin.mjs)从平台读取当前来源可用的渠道。配置见 [Server 接入清单](https://github.com/deploypop/server/blob/main/docs/social-login.md)。公开站和原站按 Host 隔离，回调路径分别为 `/auth/callback/google`、`/auth/callback/github`、`/auth/callback/wechat`。第三方授权需平台 API、迁移 019、入口和官网分别就绪。离线文件不发起授权。
+- [登录界面](../web/signin.js)通过独立窗口授权，原页保留文件并查收一次性结果。回调校验渠道、来源主机、五分钟随机 state 和 HttpOnly Cookie。授权码只在同域服务与 API 之间传递，不放入原页面或诊断单。回调 URL 的查询参数须从所有访问日志中排除。弹窗被拦截时可改用邮箱。
+- 若要求验证邮箱，绑定票据只保存在服务端。绑定其他账号从「我的应用」发起，必须再次验证当前邮箱。新建或更新应用始终需要单独确认。不要将第三方登录当成平台运维授权。
+- HTTPS 使用 `__Host-` 前缀、Secure、HttpOnly 和 SameSite=Lax。仅本地回环测试使用单独的无 Secure 名称。浏览器持有随机设备标识，平台令牌保存在官网单进程内。管理和上传各用独立的操作标识，关闭面板释放本次操作，注销才撤销平台会话。七天闲置、三十天绝对到期，平台持续检查授权。官网服务重启、切换或清空 Cookie 后需重新登录。多副本运行前需处理会话存储。
+- `npm run check` 包含模拟授权的浏览器回归。另用 `npm run test:edge` 检查 HTTPS 和静态路由。隔离测试覆盖中英文、深浅主题、320 至 1600 宽度、拒绝授权、回调重放、绑定、退出和恢复。真实渠道、移动真机及生产切换仍待验证。
 
 ## 验收与隔离
 

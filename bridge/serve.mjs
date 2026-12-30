@@ -1,3 +1,4 @@
+import {signIn} from './signin.mjs'
 import {publicHost,labelOK} from './health/labels.mjs'
 // The website's same-origin bridge. No general proxy, browser API token or arbitrary target URLs.
 import {serveGuide} from './deploy-guide.mjs'
@@ -14,8 +15,8 @@ import {readZip,prepare,pack,archiveLimit} from './files.mjs'
 
 // DEPLOYPOP_WEB_ASSETS serves a candidate build for local review.
 const assets=process.env.DEPLOYPOP_WEB_ASSETS?pathToFileURL(resolve(process.env.DEPLOYPOP_WEB_ASSETS)+'/'):new URL('../dist/site/',import.meta.url)
-const types={html:'text/html; charset=utf-8',woff2:'font/woff2',jpg:'image/jpeg',png:'image/png',mp4:'video/mp4'}
-const allowed=new Set(['index.html','logo.png','picnic.png','cover.jpg','picnic-live.mp4','codex-chat.mp4','mountain-minute.jpg','sunset-pace.jpg','pour-notes.jpg','harbour-colours.jpg','geist.woff2','manrope.woff2','jetbrains-mono.woff2','notosanssc.woff2','notoserifsc.woff2'])
+const types={svg:'image/svg+xml',html:'text/html; charset=utf-8',woff2:'font/woff2',jpg:'image/jpeg',png:'image/png',mp4:'video/mp4'}
+const allowed=new Set(['index.html','google-login.png','github.svg','wechat.svg','logo.png','picnic.png','cover.jpg','picnic-live.mp4','codex-chat.mp4','mountain-minute.jpg','sunset-pace.jpg','pour-notes.jpg','harbour-colours.jpg','geist.woff2','manrope.woff2','jetbrains-mono.woff2','notosanssc.woff2','notoserifsc.woff2'])
 const id=/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/
 const digest=bytes=>createHash('sha256').update(bytes).digest('hex')
 const fail=(status,reason)=>{throw Object.assign(Error(reason),{status})}
@@ -119,9 +120,11 @@ export function website({origin,api='https://api.deploypop.com',request=fetch,in
  async function close(key){
   const s=sessions.get(key)
   sessions.delete(key)
-  if(s?.token)await call('auth/sessions/current','DELETE',null,s.token).catch(()=>{})
+  if(s?.token&&!s.device)await call('auth/sessions/current','DELETE',null,s.token).catch(()=>{})
  }
+ const auth=signIn({call,fail,sessions,secure:!!site})
  const timer=setInterval(()=>{
+  auth.sweep()
   for(const [key,r] of attempts)if(r.until<=Date.now())attempts.delete(key)
   for(const [key,s] of sessions)if(s.until<Date.now()&&!s.busy)void close(key)
  },30000)
@@ -196,23 +199,26 @@ export function website({origin,api='https://api.deploypop.com',request=fetch,in
  }
  const desk=management({call,request,fail,inspectRelease,result})
  let uploads=0
- async function action(op,req){
+ async function action(op,req,res,origin){
   const binary=op==='upload'||op==='update'
   if(req.headers['content-type']!==(binary?'application/zip':'application/json')||req.headers['content-encoding'])fail(415,'invalid_input')
+  if(['authorize','finish','cancel','resume','logout'].includes(op))return auth.action(op,req,res,origin,await json(req))
   const key=req.headers['x-pop-session']
   if(op==='start'){
    if(sessions.size>=500)fail(429,'rate_limited')
-   const {email,purpose}=await json(req)
+   const {email,purpose,link}=await json(req)
+   auth.link(req,link,email)
    if(typeof email!=='string'||email.length>254)fail(400,'invalid_input')
    const proof=secret()
    const c=await call('auth/challenges','POST',{email,request_hash:digest(Buffer.from(proof,'hex'))})
    if(!id.test(c.challenge_id))fail(502,'mismatch')
    const session=secret()
-   sessions.set(session,{host:req.headers.host,manager:purpose==='manage',proof,challenge:c.challenge_id,until:Date.now()+300000})
+   sessions.set(session,{host:req.headers.host,manager:purpose==='manage',link,email,proof,challenge:c.challenge_id,until:Date.now()+300000})
    return {session}
   }
   const s=sessions.get(key)
   if(!s||s.host!==req.headers.host||s.until<Date.now())fail(401,'expired')
+  auth.check(req,s)
   if(op==='close'){
    if(s.busy)s.closing=true
    else await close(key)
@@ -227,11 +233,14 @@ export function website({origin,api='https://api.deploypop.com',request=fetch,in
     return {state:'sent'}
    }
    if(op==='login'&&!s.token){
-    const {code}=await json(req)
+    const {code,remember}=await json(req)
     if(typeof code!=='string'||!/^\d{8}$/.test(code))fail(400,'invalid_input')
-    const a=await call('auth/sessions','POST',{challenge_id:s.challenge,code,proof:s.proof,device_name:'DeployPop Web'})
+    const a=await call('auth/sessions','POST',{challenge_id:s.challenge,code,proof:s.proof,device_name:'DeployPop Web',link_ticket:auth.link(req,s.link,s.email)})
     if(!/^[0-9a-f-]{36}\.[0-9a-f]{64}$/.test(a.token))fail(502,'mismatch')
     delete s.proof
+    delete s.link
+    delete s.email
+    if(remember===true)return auth.remember(req,res,s,a)
     Object.assign(s,{token:a.token,until:Date.now()+30*60000,createKey:randomUUID(),releaseKey:randomUUID(),quota:a.app_quota})
     if(s.manager)s.jobs=new Map()
     return {email:a.email,quota:a.app_quota}
@@ -352,17 +361,23 @@ export function website({origin,api='https://api.deploypop.com',request=fetch,in
    if(req.headers.host!==host)fail(403,'denied')
    const path=req.url.split('?')[0]
    if(serveGuide(req,res,path))return
+   const callback=/^\/auth\/callback\/(google|github|wechat)$/.exec(path)
+   if(callback&&req.method==='GET')return auth.callback(req,res,callback[1])
+   if(req.method==='GET'&&req.url==='/_publish/identity'&&req.headers['x-pop-client']==='1'){
+    const result=await auth.identity(req,expected)
+    return res.writeHead(200,{'Content-Type':'application/json'}).end(JSON.stringify(result))
+   }
    if(['HEAD','GET'].includes(req.method))return serveAsset(req,res,path)
    if(req.method!=='POST'||req.headers.origin!==expected||req.headers['x-pop-client']!=='1')fail(403,'denied')
-   const op=/^\/_publish\/(start|resend|login|upload|progress|inspect|availability|claim|apps|domain|access|accessStatus|remove|detail|analytics|review|update|track|close)$/.exec(req.url)?.[1]
+   const op=/^\/_publish\/(authorize|cancel|finish|resume|logout|start|resend|login|upload|progress|inspect|availability|claim|apps|domain|access|accessStatus|remove|detail|analytics|review|update|track|close)$/.exec(req.url)?.[1]
    if(!op)fail(404,'invalid_input')
    if(!['upload','update'].includes(op)&&Number(req.headers['content-length'])>2048)fail(413,'too_large')
-   if(['start','resend','login'].includes(op))throttle(req,op)
+   if(['start','resend','login','authorize'].includes(op))throttle(req,op)
    const mail=op==='start'||op==='resend'
    if(mail&&sending>=10)fail(429,'rate_limited')
    if(mail)sending++
    let data
-   try{data=await action(op,req)}finally{if(mail)sending--}
+   try{data=await action(op,req,res,expected)}finally{if(mail)sending--}
    res.writeHead(200,{'Content-Type':'application/json'}).end(JSON.stringify(data))
   }catch(e){
    if(res.headersSent)return res.destroy()

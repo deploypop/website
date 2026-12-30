@@ -57,7 +57,7 @@ el('useRandom').onchange=()=>{
 }
 ;(()=>{
  const desk=el('desk'),detail=el('appDetail')
- let deskSession='',email='',list=null,tab='all',item=null,archive=null,link='',epoch=0,expiry,tracking
+ let deskSession='',email='',list=null,tab='all',item=null,archive=null,link='',epoch=0,deskLink='',tracking
  let pending=false
  const names=nameField('deskChoice',()=>deskSession)
  const ui=(tag,text,cls)=>{
@@ -117,9 +117,13 @@ el('useRandom').onchange=()=>{
   for(const id of ['editFile','editDir'])el(id).value=''
   for(const id of ['editReview','appUpdate','resumeUpdate','appLive','appHistory'])visible(id,false)
  }
- function signOut(){
+ function clearDesk(){
   epoch++
-  clearTimeout(expiry)
+  deskLink=''
+  el('deskEmail').readOnly=false
+  el('linkOptions').open=false
+  visible('deskLink',false)
+  visible('deskProviders',hasPublishService)
   if(detail.open)detail.close()
   clearItem()
   if(deskSession)call('close',{}).catch(()=>{})
@@ -143,11 +147,12 @@ el('useRandom').onchange=()=>{
  }
  function alertError(e){
   if(['unauthorized','expired'].includes(e.message)&&email){
-   signOut()
+   signedIn('')
+   clearDesk()
    mainText(t(...messages.expired),true)
    return
   }
-  if(e.message==='expired')signOut()
+  if(e.message==='expired')clearDesk()
   mainText(e.message==='conflict'?t('应用状态已变化或正在发布，请刷新后再试。','The app changed or a publish is in progress. Refresh and try again.'):
    t(...(Object.hasOwn(messages,e.message)?messages[e.message]:messages.unavailable)),true)
  }
@@ -160,12 +165,54 @@ el('useRandom').onchange=()=>{
   catch(e){if(n===epoch)alertError(e)}
   finally{if(n===epoch)wait(false)}
  }
- function closeDesk(){signOut();desk.close()}
+ function closeDesk(){clearDesk();desk.close()}
  el('deskClose').onclick=el('deskHome').onclick=closeDesk
  desk.oncancel=e=>{e.preventDefault();closeDesk()}
  detail.oncancel=e=>{e.preventDefault();if(!pending)back()}
  window.addEventListener('pagehide',closeDesk)
- el('deskExit').onclick=el('deskChange').onclick=signOut
+ el('deskChange').onclick=el('deskLink').querySelector('button').onclick=()=>{
+  clearDesk()
+  el('deskEmail').focus()
+ }
+ el('deskExit').onclick=()=>{
+  if(pending)return
+  clearDesk()
+  if(account&&!submitted){forget();stage('signIn')}
+  run(async alive=>{
+   await logout()
+   if(alive())setTimeout(()=>{if(alive())el('deskEmail').focus()},0)
+  })
+ }
+ async function openAccount(r,alive){
+  if(!alive())return
+  if(r.session)deskSession=r.session
+  email=r.email
+  signedIn(email)
+  deskLink=''
+  visible('deskLink',false)
+  visible('deskExit',true)
+  visible('deskAuth',false)
+  visible('deskList',true)
+  el('deskIdentity').textContent=email
+  await refresh(alive)
+ }
+ function social(name,box,button){
+  run(async alive=>{
+   const a=await authorize(name,box,button,alive)
+   if(!alive())return
+   if(!a.link)return openAccount(a,alive)
+   clearDesk()
+   deskLink=a.link
+   el('deskEmail').value=a.email||''
+   el('deskEmail').readOnly=!!a.email
+   visible('deskProviders',false)
+   visible('deskLink',true)
+   el('deskLink').querySelector('span').textContent=linkPrompt(name)
+   el('deskEmail').focus()
+  })
+ }
+ providerButtons('deskProviders',social)
+ providerButtons('linkProviders',social)
  el('myApps').onclick=()=>{
   if(busy||submitted&&phase!=='shared')return
   desk.showModal()
@@ -173,17 +220,22 @@ el('useRandom').onchange=()=>{
   if(!hasPublishService){
    visible('deskEmailForm',false)
    mainText(t('离线版不能登录，请打开正式官网。','Sign-in requires the live website.'))
-  }else el('deskEmail').focus()
+  }else run(async alive=>{
+   const restored=await resume('manage')
+   if(!alive())return
+   if(restored)return openAccount(restored,alive)
+   setTimeout(()=>{if(alive())el('deskEmail').focus()},0)
+  })
  }
  el('deskEmailForm').onsubmit=e=>{
   e.preventDefault()
   run(async alive=>{
-   const r=await call('start',{email:el('deskEmail').value.trim(),purpose:'manage'})
+   const r=await call('start',{email:el('deskEmail').value.trim(),purpose:'manage',link:deskLink})
    if(!alive()){post('close',{},r.session).catch(()=>{});return}
    deskSession=r.session
    visible('deskEmailForm',false)
+   visible('deskProviders',false)
    visible('deskCodeForm',true)
-   visible('deskExit',true)
    setTimeout(()=>{if(alive())el('deskCode').focus()},0)
   })
  }
@@ -196,14 +248,8 @@ el('useRandom').onchange=()=>{
   run(async alive=>{
    const code=el('deskCode').value
    el('deskCode').value=''
-   const r=await call('login',{code})
-   if(!alive())return
-   email=r.email
-   expiry=setTimeout(()=>{signOut();mainText(t(...messages.expired),true)},30*60000)
-   visible('deskAuth',false)
-   visible('deskList',true)
-   el('deskIdentity').textContent=email
-   await refresh(alive)
+   const r=await call('login',{code,remember:true})
+   await openAccount(r,alive)
   })
  }
  el('deskNew').onclick=()=>{

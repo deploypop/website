@@ -208,3 +208,26 @@ body #review :is(.nameResult.good,#flowMessage.info){color:var(--dp-success)}
 
 #fallbackGuide{display:flex;width:fit-content;margin:6px auto 0;gap:4px;color:var(--dp-link);font:var(--dp-note)}
 #fallbackGuide:hover{text-decoration:underline}
+
+/* Account navigation is independent of the current publish result. */
+body.signedIn #myApps .whenOut,body.signedIn [data-signup]{display:none}
+body.signedIn #myApps .whenIn{display:inline-flex;align-items:center;gap:6px}
+.providerChoices:not(:empty):not([hidden]){display:grid;gap:8px;margin:16px 0}
+.providerChoices .dp-button{width:100%;margin:0}
+.providerChoices>span{display:flex;align-items:center;gap:12px;color:var(--dp-quiet);font-size:13px;margin-top:8px}
+.providerChoices>span::before,.providerChoices>span::after{content:"";height:1px;background:var(--dp-line);flex:1}
+#deskAuth .providerChoices:not(:empty)~form{margin-top:12px}
+#deskAuth:has(.providerChoices:not(:empty)){margin-top:0;max-width:390px}
+#desk:has(#deskAuth:not([hidden])) .deskBody{padding:24px 0}
+#deskAuth:has(.providerChoices:not(:empty)) .deskStamp{display:none}
+#deskAuth .linkHint,#review .linkHint{font-size:14px;color:var(--dp-ink);line-height:1.6}
+.linkHint button,.providerChoices>button:not(.dp-button){color:var(--dp-link);text-decoration:underline;min-height:36px}
+#linkOptions{margin-bottom:20px}
+#linkOptions summary{cursor:pointer;font-size:14px}
+#linkProviders{max-width:340px}
+.providerChoices .dp-button[data-provider]{position:relative;background:#fff;color:#1f1f1f;border:1px solid #747775;padding-inline:40px;font:500 14px/20px Roboto,Arial,sans-serif}
+.providerChoices .dp-button[data-provider]:hover:enabled{background:#eff3fa}
+.providerChoices .dp-button[data-provider]:not([aria-busy])::before{content:"";position:absolute;left:12px;width:20px;height:20px;background:center/contain no-repeat}
+.providerChoices .dp-button[data-provider=google]:not([aria-busy])::before{background-image:url("@provider(google-login.png)");background-size:40px}
+.providerChoices .dp-button[data-provider=github]:not([aria-busy])::before{background-image:url("@provider(github.svg)")}
+.providerChoices .dp-button[data-provider=wechat]:not([aria-busy])::before{background-color:#07c160;mask:url("@provider(wechat.svg)") center/contain no-repeat}

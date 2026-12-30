@@ -35,7 +35,7 @@ try{
  build()
  assert.equal(statSync(site).ino,inode)
  const names=readdirSync(site)
- assert.equal(names.length,11)
+ assert.equal(names.length,14)
  assert(!names.includes('cover.jpg'))
  const files=prepare(names.map(path=>({path,data:read(path)}))).files
  const archive=pack(files)
@@ -67,7 +67,7 @@ try{
   res.setHeader('X-Deploypop-Image','sha256:'+'a'.repeat(64))
   res.setHeader('Set-Cookie','unexpected=1')
   if(staticHandler)return staticHandler(req,res)
-  res.writeHead(200,{'Content-Type':({html:'text/html; charset=utf-8',woff2:'font/woff2',png:'image/png',jpg:'image/jpeg'})[path.split('.').at(-1)]})
+  res.writeHead(200,{'Content-Type':({svg:'image/svg+xml',html:'text/html; charset=utf-8',woff2:'font/woff2',png:'image/png',jpg:'image/jpeg'})[path.split('.').at(-1)]})
   res.end(read(path))
  })
  const gatewayPort=await listen(gateway)
@@ -83,7 +83,7 @@ try{
   if(path==='auth/challenges')return json({challenge_id:randomUUID()})
   if(path==='auth/sessions')return json({email,token:randomUUID()+'.'+'b'.repeat(64),app_quota:quota})
   if(path==='auth/sessions/current')return new Response(null,{status:204})
-  if(path==='me')return json({app_quota:quota})
+  if(path==='me')return json({email,app_quota:quota})
   if(path==='apps')return json(method==='GET'?[]:{app_id:app})
   if(path==='subdomains/check')return json({available:true})
   if(path==='apps/'+app+'/releases'){
@@ -205,7 +205,7 @@ ${readFileSync(here('../edge/apex.caddy'),'utf8').replace(/https:\/\/deploypop\.
  assert.equal((await get()).code,404)
  assert.equal((await get('/_publish/apps','POST',post)).code,401)
  available=true
- console.log('Static routing, version headers, 11 files, request isolation, anonymous and cross-origin checks passed')
+ console.log('Static routing, version headers, 14 files, request isolation, anonymous and cross-origin checks passed')
  browser=await chromium.launch({channel:'chrome',args:['--no-proxy-server','--host-resolver-rules=MAP '+host+' 127.0.0.1:'+port+', MAP deploypop.com 127.0.0.1:'+port+', MAP * ~NOTFOUND']})
  const errors=[]
  for(const width of [1440,390]){
@@ -234,12 +234,8 @@ ${readFileSync(here('../edge/apex.caddy'),'utf8').replace(/https:\/\/deploypop\.
   await page.click('#deskClose')
   if(width===1440){
    await page.setInputFiles('#webFolder',site)
-   await page.waitForSelector('#signIn')
-   assert.equal(await page.locator('#fileList li').count(),11)
-   await page.fill('#creator',email)
-   await page.click('#signIn button')
-   await page.fill('#otp','12345678')
-   await page.click('#verify button.dp-button')
+   await page.waitForSelector('#consent')
+   assert.equal(await page.locator('#fileList li').count(),14)
    await page.check('#useRandom')
    assert.equal(received,0)
    assert(await page.isDisabled('#publishNow'))
@@ -252,7 +248,7 @@ ${readFileSync(here('../edge/apex.caddy'),'utf8').replace(/https:\/\/deploypop\.
    assert.equal(received,1)
   }else{
    await page.click('#trySample')
-   await page.waitForSelector('#signIn')
+   await page.waitForSelector('#consent')
    assert.equal(await page.locator('#fileList li').count(),4)
   }
   await page.close()

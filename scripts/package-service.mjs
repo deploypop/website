@@ -11,7 +11,7 @@ mkdirSync(join(out,'health'))
 execFileSync(process.execPath,[fileURLToPath(new URL('../web/publish.mjs',import.meta.url))],{
  env:{...process.env,DEPLOYPOP_WEB_OUT:join(out,'public')},stdio:'inherit'
 })
-for(const file of ['start.mjs','serve.mjs','deploy-guide.mjs','manage.mjs','files.mjs','health/labels.mjs','health/isolated.mjs','health/browser.mjs','health/diagnostics.mjs']){
+for(const file of ['start.mjs','serve.mjs','signin.mjs','deploy-guide.mjs','manage.mjs','files.mjs','health/labels.mjs','health/isolated.mjs','health/browser.mjs','health/diagnostics.mjs']){
  copyFileSync(new URL('../bridge/'+file,import.meta.url),join(out,file))
 }
 // The operator accepts documents only under public/. serve.mjs exposes this at /deploy only.

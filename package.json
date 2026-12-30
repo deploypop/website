@@ -12,7 +12,7 @@
     "build:prototypes": "node design/console/build.mjs && node design/journey/build.mjs && node design/journey/build.mjs --homepage-proposal",
     "package": "node scripts/package-service.mjs",
     "test": "node --test tests/*.test.mjs bridge/health/*.test.mjs",
-    "test:web": "node tests/homepage-test.mjs && env -u TEST_MAIL node tests/browser-test.mjs",
+    "test:web": "node tests/homepage-test.mjs && env -u TEST_MAIL node tests/browser-test.mjs && node tests/signin-browser.mjs",
     "test:design": "node design/library/audit.mjs && node design/library/test.mjs && node design/library/standalone.mjs && node design/spec/test.mjs",
     "test:agent": "node tests/agent-rehearsal.mjs",
     "test:edge": "node tests/rehearse.mjs",

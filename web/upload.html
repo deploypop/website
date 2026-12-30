@@ -25,6 +25,8 @@
    </section>
    <section id="autoRepair" class="repairBox" aria-live="polite" hidden></section>
    <div id="offline" hidden>{{当前页面仅支持本地预览。请在已接入发布服务的官网使用邮箱登录。|This page is preview only. Sign in on a DeployPop website with publishing enabled.}}</div>
+   <div id="fileProviders" class="providerChoices" hidden></div>
+   <div id="fileLink" class="linkHint" hidden><span></span> <button type="button">{{取消绑定|Cancel linking}}</button></div>
    <form id="signIn" hidden>
     <label for="creator">{{邮箱|Email address}}</label>
     <input id="creator" type="email" autocomplete="email" maxlength="254" required placeholder="you@example.com">
@@ -48,7 +50,7 @@
     <label><input type="checkbox" id="agree"><span>{{我已核对清单，确认全部文件可以公开，任何人都能访问。|I have reviewed the list. All files can be made public and accessible to anyone.}}</span></label>
     <button id="publishNow" class="dp-button" data-variant="primary" data-size="form" disabled>{{确认公开发布|Publish publicly}} @icon(arrow)</button>
    </div>
-   <button id="otherEmail" hidden>{{换一个邮箱|Use another email}}</button>
+   <button id="otherEmail" hidden>{{切换账号|Switch account}}</button>
    <div id="progress" hidden><progress></progress><p>{{请保留这个页面。关闭页面不会撤回已提交的发布。|Keep this tab open. Closing it won’t cancel a submitted publish.}}</p></div>
    <div id="flowMessage" role="status" aria-live="polite"></div>
    <button id="retry" class="dp-button" data-variant="primary" data-size="form" hidden>{{继续本次发布|Resume this publish}}</button>

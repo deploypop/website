@@ -16,7 +16,7 @@ test('isolated service contains only runtime files and serves the public guide',
   ], {cwd:tmp})
   assert.deepEqual(readdirSync(service).sort(), [
     'deploy-guide.mjs','files.mjs','health','manage.mjs','package-lock.json',
-    'package.json','public','serve.mjs','start.mjs'
+    'package.json','public','serve.mjs','signin.mjs','start.mjs'
   ])
   assert.deepEqual(readdirSync(join(service, 'health')).sort(), [
     'browser.mjs','diagnostics.mjs','isolated.mjs','labels.mjs'

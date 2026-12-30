@@ -5,8 +5,8 @@ handle @website {
 	route {
 		import deploy.caddy
 		@bridge {
-			method POST
-			path /_publish/*
+			method POST GET
+			path /_publish/* /auth/callback/google /auth/callback/github /auth/callback/wechat
 		}
 		handle @bridge {
 			request_body {
@@ -16,13 +16,13 @@ handle @website {
 				header_up Host hello.apps.deploypop.com
 				header_up X-Real-IP {remote_host}
 				header_up -X-Deploypop-Probe
-				header_up -Cookie
+				# Only the dedicated same-origin bridge may read host cookies.
 				header_up -Authorization
 			}
 		}
 		@public {
 			method GET HEAD
-			path / /index.html /*.png /*.jpg /*.woff2
+			path / /index.html /*.png /github.svg /wechat.svg /*.jpg /*.woff2
 			not path /_publish/*
 		}
 		handle @public {
