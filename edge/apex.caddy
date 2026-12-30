@@ -1,0 +1,18 @@
+# Optional managed apex. Existing installations must account for the signed ingress config.
+https://deploypop.com {
+	tls {
+		issuer acme https://acme-v02.api.letsencrypt.org/directory {
+			disable_http_challenge
+		}
+	}
+	request_body {
+		max_size 26214400
+	}
+	reverse_proxy 127.0.0.1:{$DEPLOYPOP_WEB_PORT} {
+		header_up Host deploypop.com
+		header_up X-Real-IP {remote_host}
+		header_up -Cookie
+		header_up -Authorization
+		header_up -X-Deploypop-Probe
+	}
+}

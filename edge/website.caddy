@@ -1,0 +1,51 @@
+# Import in the existing HTTPS site in place of the dedicated website handler.
+# Supply only the verified UUID of the operator-owned static app, never a request value.
+@website host hello.apps.deploypop.com
+handle @website {
+	route {
+		import deploy.caddy
+		@bridge {
+			method POST
+			path /_publish/*
+		}
+		handle @bridge {
+			request_body {
+				max_size 26214400
+			}
+			reverse_proxy 127.0.0.1:{$DEPLOYPOP_WEB_PORT} {
+				header_up Host hello.apps.deploypop.com
+				header_up X-Real-IP {remote_host}
+				header_up -X-Deploypop-Probe
+				header_up -Cookie
+				header_up -Authorization
+			}
+		}
+		@public {
+			method GET HEAD
+			path / /index.html /*.png /*.jpg /*.woff2
+			not path /_publish/*
+		}
+		handle @public {
+			header {
+				>X-Content-Type-Options nosniff
+				>Referrer-Policy no-referrer
+				>Content-Security-Policy "frame-ancestors 'none'; base-uri 'none'; object-src 'none'; form-action 'none'"
+				>Cache-Control no-store
+				-Set-Cookie
+			}
+			reverse_proxy https://127.0.0.1:{$DEPLOYPOP_GATEWAY_PORT:18443} {
+				header_up Host {$DEPLOYPOP_WEB_APP_ID}.apps.deploypop.com
+				header_up -X-Deploypop-Probe
+				header_up -Cookie
+				header_up -Authorization
+				header_up -X-Pop-*
+				header_up -X-Publish-*
+				transport http {
+					tls_server_name gateway.internal
+					tls_trust_pool file {$DEPLOYPOP_GATEWAY_CA}
+				}
+			}
+		}
+		respond 404
+	}
+}

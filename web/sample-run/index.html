@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>日落跑道 · 配速计算器</title><link rel="stylesheet" href="pace.css"><script src="pace.js" defer></script></head>
+<body><main>
+<header><span>● SUNSET RUN</span><small id="kind">01 / 配速计算器</small></header>
+<section><img src="track.svg" alt="太阳落向远山，橙色跑道伸向地平线"><h1>日落跑道</h1></section>
+<article>
+<h2>今天跑多远？</h2>
+<div class="choices" role="group" aria-label="跑步距离">
+<button data-km="3" aria-pressed="false">3 公里</button>
+<button data-km="5" aria-pressed="true">5 公里</button>
+<button data-km="10" aria-pressed="false">10 公里</button>
+</div>
+<div class="row"><label for="minutes">目标用时</label><strong><output id="duration">30</output> <span id="unit">分钟</span></strong></div>
+<input id="minutes" type="range" min="15" max="120" value="30" step="1">
+<div class="result"><div><span id="per">每公里用时</span><small id="mmss">分 / 秒</small></div><output id="pace" aria-live="polite">06:00</output></div>
+<p><span id="lapLead">按这个配速，每 400 米跑一圈约需 </span><b id="lap">2 分 24 秒</b><span id="lapTail">。</span></p>
+</article></main></body></html>

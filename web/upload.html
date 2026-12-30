@@ -1,0 +1,63 @@
+<section id="review" class="wrap" hidden aria-labelledby="reviewTitle">
+ @success
+ <div class="reviewTop"><h2 id="reviewTitle" tabindex="-1">{{核对你的网页|Review your page}}</h2><button id="changeFiles" class="dp-button">@icon(refresh) {{重新选择|Start over}}</button></div>
+ <div class="reviewGrid" id="publishReport">
+  <div>
+   <div class="localPage"><div>@icon(lock) {{本机预览|On this device}} <span>index.html</span></div>
+    <iframe title="index.html" sandbox="" referrerpolicy="no-referrer"></iframe>
+   </div>
+   <p>{{静态预览不运行脚本，也不加载外部资源。实际网页可能不同。|This preview skips scripts and external resources. The published page may look different.}}</p>
+  </div>
+  <div class="reviewSide">
+   <h3 id="chosen"></h3>
+   <details><summary><span id="fileSummary"></span>@icon(plus)</summary><ul id="fileList"></ul></details>
+   <p id="changes"></p>
+   <section class="checks" id="checks" aria-live="polite">
+    <div class="checkTitle"><span id="checkBadge" aria-hidden="true"></span><strong id="checkTitle"></strong></div>
+    <div id="checkViews" hidden></div>
+    <ul id="checkList" hidden></ul>
+    <p id="checkNote"></p>
+    <button id="copyRepair" hidden>@icon(copy) <span>{{复制给本地 AI|Copy for local AI}}</span></button>
+    <button id="saveReport" hidden>{{下载诊断单|Save report}}</button>
+    <p id="agentHint" hidden>{{在项目里打开 Codex 或 Claude Code，粘贴修复任务。|Paste the task into Codex or Claude Code in your project.}}</p>
+    <textarea id="repairFallback" data-label="修复建议|Repair instructions" readonly hidden></textarea>
+    <button id="recheck" hidden>@icon(refresh) {{重新检查|Check again}}</button>
+   </section>
+   <section id="autoRepair" class="repairBox" aria-live="polite" hidden></section>
+   <div id="offline" hidden>{{当前页面仅支持本地预览。请在已接入发布服务的官网使用邮箱登录。|This page is preview only. Sign in on a DeployPop website with publishing enabled.}}</div>
+   <form id="signIn" hidden>
+    <label for="creator">{{邮箱|Email address}}</label>
+    <input id="creator" type="email" autocomplete="email" maxlength="254" required placeholder="you@example.com">
+    <button class="dp-button" data-variant="primary" data-size="form">{{发送验证码|Send code}} @icon(arrow)</button>
+    <p>{{首次验证即免费注册，网页仍在本机。每个账号可发布 10 个静态网页和 1 个后端应用（Node.js 或 Go）。|Verify your email to create a free account with 10 static sites and one backend (Node.js or Go). Files stay on this device.}}</p>
+   </form>
+   <form id="verify" hidden>
+    <label for="otp">{{输入邮件里的 8 位验证码|Enter your 8-digit email code}}</label>
+    <p>{{如邮件提到“终端”，请在本页输入验证码，切勿转发。|If the email mentions a terminal, enter the code here. Never share it.}}</p>
+    <input id="otp" type="text" autocomplete="one-time-code" required inputmode="numeric" pattern="[0-9]{8}" maxlength="8">
+    <button class="dp-button" data-variant="primary" data-size="form">{{验证邮箱|Verify email}} @icon(arrow)</button>
+    <button id="resend" type="button">{{重新发送|Resend}}</button>
+   </form>
+   <div id="consent" hidden>
+    <strong id="account"></strong><p id="quota"></p>
+    <div id="publishChoice"><b>{{网页地址|Web address}}</b>
+     <p>{{可直接用推荐名，也可以自己改。名字公开，确认后不能更换。|Use the suggestion or edit it. This public name is permanent.}}</p>
+     <div id="firstChoice"></div>
+     <label><input id="useRandom" type="checkbox">{{只用系统随机地址|Use only a random URL}}</label>
+    </div>
+    <label><input type="checkbox" id="agree"><span>{{我已核对清单，确认全部文件可以公开，任何人都能访问。|I have reviewed the list. All files can be made public and accessible to anyone.}}</span></label>
+    <button id="publishNow" class="dp-button" data-variant="primary" data-size="form" disabled>{{确认公开发布|Publish publicly}} @icon(arrow)</button>
+   </div>
+   <button id="otherEmail" hidden>{{换一个邮箱|Use another email}}</button>
+   <div id="progress" hidden><progress></progress><p>{{请保留这个页面。关闭页面不会撤回已提交的发布。|Keep this tab open. Closing it won’t cancel a submitted publish.}}</p></div>
+   <div id="flowMessage" role="status" aria-live="polite"></div>
+   <button id="retry" class="dp-button" data-variant="primary" data-size="form" hidden>{{继续本次发布|Resume this publish}}</button>
+   <div id="shared" hidden>
+    <h3 id="resultTitle"></h3>
+    <a target="_blank" rel="noopener noreferrer" id="shareURL"></a>
+    <div class="linkButtons"><button class="dp-button" data-variant="primary" id="copyURL">@icon(copy) <span>{{复制链接|Copy link}}</span></button>
+    <a target="_blank" rel="noopener noreferrer" id="openURL" class="dp-button">{{打开网页|Open page}} @icon(external)</a></div>
+   </div>
+  </div>
+ </div>
+</section>

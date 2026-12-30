@@ -1,0 +1,14 @@
+.repairBox{margin:16px 0;border:1px solid #e8d8be;padding:16px;border-radius:16px;background:#fffaf1;font-size:14px;line-height:1.55;overflow-wrap:anywhere;text-align:left}
+.repairBox[data-fixed=true]{background:#f1f8f4;border-color:#cbe4d5}
+.repairBox strong{font-size:16px;display:block}
+.repairBox ul,#review .repairBox ul,#appDetail .repairBox ul{padding:0;margin:10px 0;font:13px/1.6 jetbrains-mono,monospace;max-height:156px;overflow:auto;list-style:none}
+.repairBox li+li{margin-top:6px}
+.repairBox>div{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;margin-top:12px}
+.repairBox button{font-size:14px;font-weight:650;min-height:40px;text-decoration:underline;text-underline-offset:4px}
+.repairBox button:first-child{color:white;background:#26221d;border-radius:24px;padding:9px 17px;text-decoration:none}
+.repairBox button:first-child:hover{background:#a53507}
+.repairBox button:disabled{opacity:.55;cursor:wait}
+.agentHelp{font-size:14px;line-height:1.5;margin:8px 0 16px}
+.agentHelp button{min-height:36px;margin-right:16px;color:#963709;text-decoration:underline;text-underline-offset:4px}
+.agentHelp textarea{width:100%;min-height:100px}
+#review #agentHint,.agentHelp p{font-size:13px;margin-top:6px}

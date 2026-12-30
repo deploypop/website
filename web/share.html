@@ -1,0 +1,41 @@
+<section id="success" aria-labelledby="publishedName" hidden>
+ <div class="postcard">
+  <div class="sendPane">
+   <div class="liveMark"><i>@icon(check)</i>{{发布成功|Published}}</div>
+   <h2 id="publishedName" dir="auto" tabindex="-1"></h2>
+   <p>{{有链接的人都能打开，无需登录。|Anyone with the link can open it without signing in.}}</p>
+   <div id="sendLinks"></div>
+   <div class="sendMore">
+    <button id="nativeShare" hidden>@icon(send) {{系统分享|Share…}}</button>
+    <button id="compose" aria-controls="notePanel" aria-expanded="false">@icon(note) {{分享文案|Share a message}} @icon(chevron)</button>
+   </div>
+   <div id="notePanel" hidden>
+    <label for="note">{{给朋友的话|Your message}}</label>
+    <textarea id="note" rows="2" maxlength="500" dir="auto"></textarea>
+    <div><small>{{复制时附上网页链接|Includes the link}}</small><button id="copyNote">@icon(copy) {{复制文案和链接|Copy with link}}</button></div>
+   </div>
+   <div id="sendStatus"></div>
+   <textarea id="manualCopy" readonly hidden data-label="请手动复制|Copy manually"></textarea>
+  </div>
+  <div class="scanPane">
+   <svg class="flight" aria-hidden="true" viewBox="0 0 400 450" fill="none" preserveAspectRatio="xMidYMin meet" overflow="visible">
+    <path d="M-8 205C75 227 100 132 47 148C18 157 45 196 100 155S166 91 265 83" stroke="#bd6536" stroke-width="2.4" stroke-dasharray="5 8" stroke-linecap="round"/>
+    <g stroke="#562908" stroke-width="2.8" stroke-linejoin="round">
+     <path d="m228 55 125-34-66 97-14-37Z" fill="#ff6526"/>
+     <path d="m273 81 80-60-92 50-5 31Z" fill="#fffdfa"/>
+     <path d="m256 102 17-21 5 12Z" fill="#fdad53"/>
+    </g>
+    <path fill="#fa5620" d="M86 32q1 19 18 21-17 1-18 21-2-20-18-21 16-2 18-21M373 260q1 16 15 17-14 2-15 18-2-16-16-18 14-1 16-17"/>
+    <path fill="#ffa433" d="M115 72q0 9 9 10-9 1-9 10-2-9-10-10 8-1 10-10M35 290q1 14 14 15-13 1-14 15-2-14-14-15 12-1 14-15"/>
+    <g stroke="#ffe8cd" stroke-width="1.8" fill="#fffaf2"><path d="M-8 396Q2 352 37 361C51 319 108 329 115 362Q154 356 161 395Q207 371 240 416Q264 389 309 401C305 357 360 339 387 376L409 376V680H-8Z"/></g>
+   </svg>
+   <div class="qrSheet"><canvas id="qr" role="img" data-label="公开网页二维码|Public page QR code"></canvas></div>
+   <strong>{{手机扫码打开|Scan to open}}</strong>
+   <button id="saveCard">@icon(download) {{保存分享图|Save image}}</button>
+  </div>
+ </div>
+ <button id="showReport" aria-controls="publishReport" aria-expanded="false">
+  <span>@icon(check) {{桌面和手机首页检查通过|Desktop and mobile checks passed}}</span>
+  <span><span class="moreReport">{{查看详情|Details}}</span><span class="lessReport">{{收起详情|Hide details}}</span> @icon(chevron)</span>
+ </button>
+</section>

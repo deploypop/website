@@ -1,0 +1,33 @@
+/* DeployPop UI v0.2 · 在需要的容器上加 .dp-ui，主题也设置在该元素上。 */
+.dp-ui {
+  color-scheme:dark;
+  --dp-page:#080808; --dp-panel:#111; --dp-subtle:#161616;
+  --dp-hover:#1d1d1d; --dp-active:#252525;
+  --dp-line:#292929; --dp-stroke:#383838;
+  --dp-ink:#f3f3f3; --dp-inverse:#101010; --dp-quiet:#aaa; --dp-muted:#999;
+  --dp-brand:#ff6028; --dp-link:#69b3ff; --dp-focus:#529cff;
+  --dp-success:#47d998; --dp-error:#ff8480; --dp-warning:#ffc47a;
+  --dp-sans:geist,-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  --dp-mono:jetbrains-mono,ui-monospace,monospace;
+  --dp-title:600 24px/32px var(--dp-sans);
+  --dp-section:600 16px/24px var(--dp-sans);
+  --dp-body:400 14px/22px var(--dp-sans);
+  --dp-note:400 12px/18px var(--dp-sans);
+  --dp-code:400 12px/18px var(--dp-mono);
+  --dp-gap-1:4px; --dp-gap-2:8px; --dp-gap-3:12px; --dp-gap-4:16px;
+  --dp-gap-6:24px; --dp-gap-8:32px; --dp-gap-12:48px;
+  --dp-control:34px; --dp-form:42px; --dp-hero:46px;
+  --dp-radius:7px; --dp-radius-lg:8px; --dp-radius-panel:11px;
+  --dp-fast:140ms; --dp-reveal:190ms; --dp-select:210ms;
+}
+.dp-ui[data-theme="light"] {
+  color-scheme:light;
+  --dp-page:#fafafa; --dp-panel:#fff; --dp-subtle:#f6f6f7;
+  --dp-hover:#f1f1f2; --dp-active:#e9e9eb;
+  --dp-line:#e5e5e6; --dp-stroke:#d6d6da;
+  --dp-ink:#171717; --dp-inverse:#fff; --dp-quiet:#606063; --dp-muted:#69696b;
+  --dp-link:#0861ce; --dp-focus:#1677eb;
+  --dp-success:#0a825c; --dp-error:#be2727; --dp-warning:#854909;
+}
+@media(max-width:760px),(pointer:coarse){.dp-ui{--dp-control:44px;--dp-form:44px}}
+@media(prefers-reduced-motion:reduce){.dp-ui{--dp-fast:0ms;--dp-reveal:0ms;--dp-select:0ms}}

@@ -1,0 +1,16 @@
+# Import inside the HTTPS site for deploypop.com or the current website.
+# Only this fixed public document reaches the bridge from the apex.
+@agentGuide {
+	host deploypop.com hello.apps.deploypop.com
+	path /deploy /deploy/
+}
+handle @agentGuide {
+	reverse_proxy 127.0.0.1:{$DEPLOYPOP_WEB_PORT} {
+		header_up Host hello.apps.deploypop.com
+		header_up -Cookie
+		header_up -Authorization
+		header_up -X-Pop-*
+		header_up -X-Publish-*
+		header_up -X-Deploypop-Probe
+	}
+}

@@ -1,0 +1,160 @@
+/* 公共页面。主导航和控制台共用颜色、图标、字体与控件。 */
+.webbar nav .quiet{height:34px;gap:5px}
+.webbar .tools{gap:14px}
+.webbar .tools .btn{font-size:14px;border-radius:7px}
+.webbar.minimal{border-color:transparent;background:transparent;backdrop-filter:none}
+.topShell:has(.minimal){position:relative}
+.webbar .frontMenu{display:none}
+#webFly{position:absolute;z-index:8;top:calc(100% - 5px);width:268px;padding:6px;border:1px solid var(--line);border-radius:12px;background:var(--surface);box-shadow:var(--shadow);animation:menuIn .16s ease-out}
+.flyChoice{width:100%;padding:11px 10px;justify-content:flex-start;text-align:left;border-radius:7px;gap:12px;font-size:14px}
+.flyChoice small{display:block;margin-top:3px;font-weight:400}.flyChoice>svg:last-child{margin-left:auto;color:var(--muted)}
+.flyChoice:is(:hover,:focus-visible){background:var(--hover)}
+.publicHome{position:relative;overflow:clip}
+.pitch{max-width:1240px;text-align:center;margin:auto;position:relative;isolation:isolate;border-inline:1px solid var(--line)}
+.pitch:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(to right,var(--line) 1px,transparent 1px),linear-gradient(to bottom,var(--line) 1px,transparent 1px);background-size:calc(100% / 12) 88px;background-position:50% -1px;mask-image:linear-gradient(black,transparent 37%,#0009 64%,transparent);opacity:.46}
+.intro{padding:clamp(68px,10vh,126px) 20px 0}
+.intro h1{font-size:clamp(42px,5.4vw,76px);line-height:1.18;letter-spacing:-.068em;font-weight:660;text-wrap:balance}
+.intro h1 span{color:var(--logo)}
+.intro p{font-size:clamp(16px,1.65vw,21px);line-height:1.6;letter-spacing:-.025em;margin:22px auto 29px}
+.heroActions,.demoTabs,.localLabel,.windowBar,.windowURL,.readState,.secondaryActions,.saved,.addressInput>span{display:flex;align-items:center;justify-content:center;gap:12px}
+.heroActions .btn{height:46px;font-size:15px;min-width:144px;gap:10px;border-radius:9px}
+.heroActions .btn:not(.primary){background:var(--page)}
+.heroActions .btn:hover{background:var(--hover)}.heroActions .primary:hover{background:var(--ink)}
+.showcase{padding:clamp(44px,6.5vh,76px) 30px 0;position:relative;isolation:isolate;scroll-margin-top:10px}
+.skyline{position:absolute;z-index:-1;inset:-6% 0 0;width:100%;height:112%;mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent);pointer-events:none}
+.showcase:before{content:"";pointer-events:none;position:absolute;inset:5% 0 -6%;z-index:-2;background:radial-gradient(ellipse at center,#ff692450,transparent 67%)}
+.demoTabs{width:max-content;gap:1px;margin:0 auto 20px;padding:3px;border-radius:10px;border:1px solid var(--line);background:var(--page)}
+.demoTab{padding:7px 13px;border-radius:7px;font-size:13px;color:var(--muted)}
+.demoTab[aria-pressed=true]{background:var(--active);color:var(--ink)}
+.demoTab:hover{color:var(--ink)}
+.demoWindow{max-width:680px;margin:auto;border-radius:16px;padding:0 7px 7px;background:var(--surface);border:1px solid var(--stroke);box-shadow:0 28px 70px #0002,0 0 0 5px #8881}
+.windowBar{height:44px;position:relative;padding:0 6px;justify-content:space-between}
+.windowBar .lights{display:flex;gap:5px;margin-left:3px;width:76px}
+.lights i{width:8px;height:8px;border-radius:50%;background:var(--stroke)}
+.windowURL{font:12px var(--mono);gap:7px;color:var(--quiet);overflow:hidden;white-space:nowrap}
+.windowBar .quiet{font-size:12px;gap:5px}
+.demoPane,.trialThumb{position:relative;width:100%;overflow:hidden;border-radius:10px;background:var(--sub);aspect-ratio:2.24}
+.demoPane iframe,.trialThumb iframe{position:absolute;inset:0 auto auto 0;transform-origin:top left;pointer-events:none;border:0;height:850px;max-width:none}
+.demoPane{cursor:zoom-in}
+.demoPane iframe{opacity:0;transition:opacity .16s ease-out}
+.demoPane iframe.active{opacity:1;z-index:1}
+.auth .saved span,.resume span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.saved .textAction,.resume .btn{flex-shrink:0}
+.editPanel small,.auth p,.draftNote,.trialName{overflow-wrap:anywhere}
+.demoPane:focus-visible{outline-offset:3px}
+.localLabel{margin:24px auto 0;font-size:12px;color:var(--muted);gap:6px;padding:0 16px 55px}
+.publicHome .lower{margin:0 auto;padding:62px 5%;max-width:1240px;border-inline:1px solid var(--line)}
+.publicHome .lower h2{font-size:clamp(23px,2.5vw,32px);letter-spacing:-.045em}
+.guideSteps>div{padding-top:18px}
+.guideSteps h3{font-size:17px;margin:14px 0 7px}
+.guideSteps svg{color:var(--tint)}
+.publicHome .lower>a{width:max-content;margin-top:26px}
+.publicHome details summary{list-style:none;display:flex;justify-content:space-between;gap:20px;align-items:center;font-size:15px;padding:2px 0}
+.publicHome details[open] summary svg{transform:rotate(45deg)}
+.publicHome details p{max-width:720px}
+.publicHome .foot{justify-content:flex-start;gap:24px;flex-wrap:wrap}
+.publicHome .foot .brand{margin-right:auto}
+.uploadPage{max-width:790px;padding-top:clamp(42px,9vh,114px)}
+.uploadPage h1{font-size:clamp(36px,4.8vw,58px)}
+.dropHelp{display:flex;justify-content:center;margin-top:12px}
+.dropHelp a{font-size:13px}
+.readState{display:none;gap:10px;font-size:14px}
+.dropzone[aria-busy=true] .readState{display:flex}
+.dropzone[aria-busy=true] :is(.tools,h2,small){display:none}
+.dropzone[aria-busy=true]{pointer-events:auto}
+.dragPage:after{position:fixed;inset:14px;content:'松开文件，开始本机预览';display:grid;place-items:center;padding:24px;text-align:center;background:color-mix(in srgb,var(--page) 89%,transparent);backdrop-filter:blur(10px);outline:2px dashed var(--logo);border-radius:18px;pointer-events:none;z-index:25;font-size:clamp(20px,3vw,36px);font-weight:600}
+.resumeArea .resume{margin:18px auto;max-width:490px;text-align:left;gap:10px}
+.resume>span{flex:1;display:flex;align-items:center;gap:8px}
+.authWrap{background:none;min-height:calc(100svh - var(--h));padding:clamp(44px,11vh,136px) 24px 40px}
+.auth{width:min(100%,340px)}.auth.joining{width:min(100%,390px)}
+.auth h1{font-size:32px;line-height:40px;letter-spacing:-.05em}
+.auth>p{font-size:14px;line-height:1.65;margin:12px auto 28px}
+.auth strong{color:var(--ink);font-weight:500}
+.auth .wide{height:42px;font-size:15px;border-radius:8px}
+.inputFrame{position:relative;display:flex;align-items:center}
+.inputFrame>svg{position:absolute;left:12px;color:var(--muted);pointer-events:none}
+.inputFrame input{padding-inline:38px;min-height:42px;font-size:16px;font-weight:400}
+.inputFrame button{position:absolute;right:7px}
+.auth .demoMail{border:1px solid var(--line);text-align:left;padding:12px;gap:5px}
+.demoMail code{font-size:15px;letter-spacing:.05em}
+.auth .under{font-size:14px}
+.auth .saved{justify-content:start;font-size:13px;border:1px solid var(--line);border-radius:9px;margin-top:20px;padding:10px 13px;gap:8px}
+.saved .textAction{margin-left:auto}
+.auth .note{margin-top:18px}
+#otp{font:22px var(--mono);letter-spacing:.38em;padding-left:1em}
+#otp::placeholder{font-size:15px;letter-spacing:0}
+#targetForm{display:grid;gap:15px}
+.fileName{white-space:nowrap;max-width:20vw;overflow:hidden;text-overflow:ellipsis}
+.editPanel{gap:15px}
+.editPanel input,.editPanel select{min-height:40px}
+.editPanel .agree input{min-height:0}
+.editPanel .checkMode{color:var(--quiet);font-size:12px}
+.editPanel .checkMode select{font-size:13px;min-height:34px}
+.editPanel .wide{min-height:40px}
+.editPanel>*{flex-shrink:0}
+.editPanel .endbox{margin-top:auto}
+@media(min-width:761px) and (min-height:540px){
+ .editPanel{scroll-padding-bottom:170px;padding-bottom:0}
+ .editPanel .endbox{position:sticky;bottom:0;z-index:1;background:var(--surface);padding-bottom:18px;box-shadow:0 -10px 12px var(--surface)}
+}
+.editPanel .compound span{font-family:var(--mono);font-size:11px}
+.editPanel .compound input{padding-right:3px}
+.editPanel .compound:has(input[readonly]){background:var(--sub)}
+#publishError{padding:12px;background:color-mix(in srgb,var(--error) 7%,var(--surface));border-radius:8px}
+#publishError:empty{display:none}
+.receipt,.centered:has(.trialThumb){padding-top:clamp(35px,6vh,88px)}
+.receipt .result,.centered:has(.trialThumb) .result{width:min(100%,548px)}
+.receipt .thumb{border-radius:0;border:0}
+.receipt .addressInput{display:flex;align-items:center;margin:0;border:0;padding:7px 14px;border-radius:0;justify-content:space-between;border-bottom:1px solid var(--line)}
+.receipt .addressInput>span{font:13px var(--mono);gap:9px;word-break:break-all;text-align:left}
+.receipt .block{padding:16px}
+.receipt .block .tools{margin:0 0 12px}
+.trialThumb{aspect-ratio:1.8;border-radius:0}
+.result .secondaryActions{flex-wrap:wrap;gap:20px}
+.result .secondaryActions>*{flex:none;font-size:13px}
+@media(max-width:760px){
+ .webbar .frontMenu{display:flex}
+ .webbar:not(.minimal) .tools{gap:7px}
+ #webFly{width:calc(100vw - 24px)}
+ .intro{padding-top:64px}
+ .intro h1{font-size:clamp(28px,7.8vw,46px)}
+ .intro p{font-size:15px;margin:16px auto 25px}
+ .heroActions .btn{min-width:0;padding:9px 14px;height:42px;font-size:14px}
+ .showcase{padding-inline:18px}
+ .demoWindow{padding-inline:5px}
+ .windowBar{height:40px;padding-inline:3px}
+ .windowBar .lights{display:none}
+ .windowURL{font-size:10px;flex:1;justify-content:start;text-overflow:ellipsis;gap:3px}
+ .windowBar .quiet{font-size:11px}
+ .demoPane{aspect-ratio:1.65}
+ .localLabel{padding-bottom:40px}
+ .publicHome .lower{padding:36px 24px}
+ .publicHome .foot{gap:12px 18px;padding:20px}
+ .publicHome .foot .brand{width:100%;height:34px}
+ .auth h1{font-size:25px;line-height:32px}
+ .authWrap{padding:50px 28px}
+ .auth .wide,.auth input{min-height:44px}
+ .editPanel .field input{font-size:16px}
+ .receipt .addressInput>span{font-size:11px}
+ .result .tools{gap:9px}
+ .result .tools .btn{padding-inline:9px}
+}
+@media(max-width:390px){
+ .webbar:not(.minimal) .tools .icon{width:27px}
+ .webbar:not(.minimal){padding-inline:10px}
+ .webbar:not(.minimal) .tools .btn{padding-inline:8px;font-size:13px}
+ .demoTab{padding-inline:10px}
+ .windowURL svg{display:none}
+ .windowBar .quiet{font-size:0}
+ .authWrap{padding-inline:20px}
+ .auth .demoMail{padding:9px}
+ .auth .demoMail code{font-size:14px}
+ .auth .demoMail button{padding-inline:7px}
+ .editPanel{padding-inline:15px}
+ .heroActions{gap:8px}
+ .heroActions .btn{padding-inline:12px}
+ .result .tools .btn{font-size:12px;gap:5px}
+}
+.demoPane{aspect-ratio:2.03}
+.result .secondaryActions{margin-top:12px}
+@media(max-width:760px){.demoPane{aspect-ratio:1.69}}

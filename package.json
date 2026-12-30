@@ -1,0 +1,29 @@
+{
+  "name": "@deploypop/website",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node web/publish.mjs",
+    "preview": "node scripts/agent-preview.mjs",
+    "build:design": "node design/spec/build.mjs && node design/library/build.mjs",
+    "build:prototypes": "node design/console/build.mjs && node design/journey/build.mjs && node design/journey/build.mjs --homepage-proposal",
+    "package": "node scripts/package-service.mjs",
+    "test": "node --test tests/*.test.mjs bridge/health/*.test.mjs",
+    "test:web": "node tests/homepage-test.mjs && env -u TEST_MAIL node tests/browser-test.mjs",
+    "test:design": "node design/library/audit.mjs && node design/library/test.mjs && node design/library/standalone.mjs && node design/spec/test.mjs",
+    "test:agent": "node tests/agent-rehearsal.mjs",
+    "test:edge": "node tests/rehearse.mjs",
+    "test:live": "node tests/live-homepage-test.mjs https://deploypop.com",
+    "check": "npm run build && npm run build:design && npm run build:prototypes && npm test && npm run test:web && npm run test:design && npm run test:release",
+    "dev": "node scripts/dev.mjs",
+    "release": "python3 -B scripts/release.py",
+    "test:release": "python3 -B -m unittest discover -s tests -p 'test_*.py'"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.1"
+  },
+  "license": "MIT"
+}

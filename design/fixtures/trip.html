@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="四个朋友的海岛周末。记下一笔开销，看看每个人应该转给谁。虚构示例，刷新即可重来。">
+<meta name="theme-color" content="#f4f2e9">
+<title>海岛周末 · 四人分账</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23123955'/%3E%3Ccircle cx='25' cy='15' r='8' fill='%23ff9666'/%3E%3Cpath d='M3 26Q10 21 20 26T37 26' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3eb;color:#153954;font:15px/1.55 system-ui,"PingFang SC","Microsoft Yahei",sans-serif;font-variant-numeric:tabular-nums}main{max-width:940px;margin:auto;padding:30px 24px}header,.row,.line{display:flex;align-items:center;justify-content:space-between;gap:10px}header{margin-bottom:20px}header span,small,footer{font-size:13px;color:#506774}h1,h2,p{margin:0}h1{font-weight:750;font-size:clamp(28px,5vw,40px);letter-spacing:-.04em;line-height:1.24}h2{font-size:18px}button,input,select{font:inherit;color:inherit;min-height:44px;padding:8px 12px;border:1px solid #cbd5d6;background:white;border-radius:9px;max-width:100%}button{cursor:pointer;font-weight:600}button:hover{background:#eaf1ee}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e17a4c;outline-offset:2px}.plain{border:0;background:none;font-size:14px}.hero{position:relative;overflow:hidden;background:#123955;color:#fff9ee;border-radius:18px;padding:30px;isolation:isolate}.hero svg{position:absolute;bottom:0;right:0;width:52%;max-height:100%;z-index:-1}.hero strong{font-size:clamp(40px,7vw,58px);line-height:1.25;letter-spacing:-.04em;display:block;margin:5px 0;overflow-wrap:anywhere}.hero p{color:#c3e2e9}.hero b{color:#fff9ee}article{display:grid;grid-template-columns:1.15fr 1fr;gap:18px;margin:18px 0;align-items:start}section{background:#fffefb;border:1px solid #e3e1d8;padding:22px;border-radius:16px;min-width:0}.primary{background:#153954;color:white;border-color:#153954}.primary:hover{background:#285675}.line{border-bottom:1px solid #e9e7de;padding:14px 0}.line:last-child{border-bottom:0;padding-bottom:0}.line>span:first-child{flex:1;min-width:0;overflow-wrap:anywhere}.line small{display:block}.sum{font-size:17px;font-weight:650}.arrow{color:#a44c23;margin:0 7px}.hint{color:#54697c;font-size:13px;margin-top:18px;border-top:1px dashed #c5d1d4;padding-top:14px}footer{text-align:center;padding:6px 0}dialog{width:min(420px,94vw);border:none;border-radius:18px;padding:24px;color:#153954}dialog::backdrop{background:#132b4099}form{display:grid;gap:15px}label{display:grid;gap:6px}input,select{width:100%;font-size:16px}#remove{color:#963215}.actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}.actions #remove{margin-right:auto}#feedback{font-size:14px;color:#245842;text-align:center}#feedback:not(:empty){margin-bottom:12px}.pencil{padding:6px 10px;color:#34526d;font-size:13px}#settle .line{flex-wrap:wrap}
+@media(max-width:700px){main{padding:20px 14px}article{grid-template-columns:1fr;gap:12px;margin:12px 0}section{padding:16px}.hero{padding:20px 16px 24px}.hero svg{width:59%;right:-13%;opacity:.74}.hero strong{font-size:36px}.hero>div{position:relative;width:82%;text-shadow:0 1px 2px #123955}.line{padding:12px 0}header{margin-bottom:14px}.sum{font-size:16px}}
+</style>
+</head>
+<body><main>
+<header><div><span>旅行手账　/　04 人</span><h1>海岛周末</h1></div><button class="plain" id="reset">重置示例 ↺</button></header>
+<div class="hero">
+<svg aria-hidden="true" viewBox="0 0 480 220" preserveAspectRatio="xMaxYMax meet">
+<circle cx="343" cy="100" r="67" fill="#ff996c"/>
+<path d="M190 74q11 -9 22 0q11 -12 22 -6M243 45q7 -6 15 -1q5 -7 15 -4" fill="none" stroke="#f8efd1" stroke-width="2.5" stroke-linecap="round"/>
+<path fill="#2c7090" d="M0 176Q104 101 244 144T480 128V220H0"/>
+<path d="M80 151Q159 101 295 156T480 129M57 168Q172 116 289 169T482 146" fill="none" stroke="#8abfce" stroke-width="1.6"/>
+<path fill="#123955" d="M211 178l34 -16 17 -21 63 4 37 22 48 20z"/>
+<path fill="#fceccb" d="M273 147l9 -75h24l9 75z"/>
+<path fill="#ed734e" d="M276 118h35l2 13h-39zm4 -31h28l1 13h-31zM275 60l19 -15 19 15z"/>
+<path fill="#fff1bb" d="M283 62h21v11h-21z"/>
+<path fill="none" stroke="#102e45" stroke-width="4" d="M275 76h38m-19 59v12"/>
+<path fill="#164c67" d="M0 217Q98 152 227 180T480 150V220H0"/>
+<g stroke="#b8dedd" stroke-width="2" fill="none" stroke-linecap="round"><path d="M52 205q54 -24 98 -13m40 -5q108 33 193 6m-5 -34q54 -2 89 -32M340 212q45 -4 89 -17M69 174l33 -13m12 -5l31 -7"/></g>
+</svg>
+<div aria-live="polite">共同支出 · 人民币<strong id="total"></strong><p id="share"></p></div></div>
+<article><section><div class="row"><h2>账单明细</h2><button class="primary" id="add">＋ 记一笔</button></div><div id="rows"></div></section>
+<section><div class="row"><h2>谁转给谁</h2><small>建议结算</small></div><div id="settle"></div><p class="hint" id="rule"></p></section></article>
+<p id="feedback" role="status"></p><footer>虚构示例 · 只在当前页面计算，刷新后恢复。没有真实转账。</footer></main>
+<dialog id="editor" aria-labelledby="title"><form id="entry"><h2 id="title">记一笔</h2>
+<label>花了什么<input required id="item" maxlength="22" pattern=".*\S.*" placeholder="例如，椰子水"></label>
+<label>金额（元）<input id="cost" type="number" required inputmode="decimal" min="0.01" max="99999" step="0.01" placeholder="0.00"></label>
+<label>谁付的钱<select id="payer"></select></label>
+<div class="actions"><button id="remove" type="button" class="plain">删除</button><button type="button" id="cancel">取消</button><button class="primary" type="submit">保存</button></div></form></dialog>
+<script>
+const byId=id=>document.getElementById(id)
+const members=['阿青','小林','乐乐','阿哲']
+const sample=()=>[['住宿',48000,0],['晚餐',20000,1],['车费',12000,2]]
+let bills=sample(),editing=-1
+const money=n=>'¥'+(n/100).toFixed(2).replace(/\.00$/,'')
+function tag(t,s,c=''){const el=document.createElement(t);el.textContent=s;el.className=c;return el}
+function render(msg=''){
+ const total=bills.reduce((a,b)=>a+b[1],0), share=Math.floor(total/4), extra=total%4
+ byId('total').textContent=money(total)
+ byId('share').textContent='共 '+bills.length+' 笔 · '+(extra?'每人 '+money(share)+' 起':'人均 '+money(share))
+ byId('rule').textContent='阿青、小林、乐乐、阿哲四人平摊。'+(extra?members.slice(0,extra).join('、')+(extra>1?'各':'')+'多摊 1 分。':'金额按分计算。')
+ const rows=byId('rows'),settle=byId('settle')
+ rows.replaceChildren();settle.replaceChildren()
+ const balance=members.map((_,i)=>-share-(i<extra?1:0))
+ bills.forEach(([title,cost,payer],i)=>{
+  balance[payer]+=cost
+  const row=tag('div','','line'),name=tag('span',title),button=tag('button','编辑','pencil')
+  name.append(tag('small',members[payer]+' 垫付'));button.setAttribute('aria-label','编辑'+title);button.onclick=()=>edit(i)
+  row.append(name,tag('span',money(cost),'sum'),button);rows.append(row)
+ })
+ if(!bills.length)rows.append(tag('p','还没有支出，试着记一笔。','hint'))
+ members.forEach((name,i)=>{while(balance[i]<0){
+  const j=balance.findIndex(x=>x>0),amount=Math.min(-balance[i],balance[j])
+  balance[i]+=amount;balance[j]-=amount
+  const line=tag('div','','line'),who=tag('span',name)
+  who.append(tag('span','→','arrow'),members[j]);line.append(who,tag('span',money(amount),'sum'));settle.append(line)
+ }})
+ if(!settle.children.length)settle.append(tag('p','已结清，无需转账。','hint'))
+ byId('feedback').textContent=msg
+}
+function edit(i){
+ editing=i
+ const [item,cost,payer]=bills[i]||['',0,3]
+ byId('title').textContent=i<0?'记一笔':'编辑账单'
+ byId('item').value=item;byId('cost').value=cost?cost/100:'';byId('payer').value=payer
+ byId('remove').hidden=i<0;byId('editor').showModal();byId('item').focus()
+}
+members.forEach((name,i)=>byId('payer').add(new Option(name,i)))
+byId('add').onclick=()=>edit(-1)
+byId('cancel').onclick=()=>byId('editor').close()
+byId('entry').onsubmit=e=>{
+ e.preventDefault()
+ const bill=[byId('item').value.trim(),Math.round(byId('cost').valueAsNumber*100),Number(byId('payer').value)]
+ if(!bill[0]||!Number.isSafeInteger(bill[1])||bill[1]<=0)return
+ if(editing<0)bills.push(bill);else bills[editing]=bill
+ byId('editor').close();render('已更新结算建议')
+}
+byId('remove').onclick=()=>{if(editing>=0){bills.splice(editing,1);byId('editor').close();render('已删除该笔费用')}}
+byId('reset').onclick=()=>{bills=sample();render('已恢复示例账单')}
+render()
+</script></body></html>

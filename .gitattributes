@@ -1,0 +1,7 @@
+* text=auto eol=lf
+# Preserve upstream font licenses verbatim in the distributed HTML.
+web/fonts/*.txt -text -whitespace
+*.woff2 binary
+*.jpg binary
+*.png binary
+*.webm binary

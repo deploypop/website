@@ -1,0 +1,76 @@
+<svg viewBox="0 0 560 324" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="garden">
+<defs>
+ <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="#213c29" opacity=".42"/></pattern>
+ <pattern id="air" width="34" height="32" patternUnits="userSpaceOnUse"><path d="m4 9 .8-.8m14 6 .8.3M24 29l1-.5M7 27l1-.4" stroke="#1e381e" opacity=".17" stroke-width="1.2"/></pattern>
+ <g id="blade" stroke="#172d22" stroke-width="2">
+   <path d="M0 0C-30-20-34-57 0-89 27-63 33-20 0 0Z" fill="currentColor"/>
+   <path d="M0 0Q-9-41 0-89C-33-59-31-24 0 0" fill="url(#dots)" stroke="none"/>
+   <path d="M0 2Q-6-45 0-76M-3-33l-12-14m12 2L9-60" fill="none"/>
+ </g>
+ <g id="petals" stroke="#272617" stroke-width="2.2" stroke-linejoin="round">
+   <path d="M-8-17C-11-50 14-48 10-18 32-43 45-21 19-7 49-11 46 15 19 9 44 31 19 45 8 19 11 50-15 46-10 18-32 43-46 19-19 7-49 11-45-14-18-10-44-30-21-44-8-17Z" fill="currentColor"/>
+   <circle r="13" fill="#ffcc38"/><path d="m-4-3 0 2m8-2v2M-4 4q4 4 8 0" stroke-linecap="round" fill="none"/>
+ </g>
+ <g id="speck" stroke="#123b2e" stroke-width="1.6"><path d="M-2-2 2 2m-4 0 4-4"/></g>
+ <path id="star" d="M0-12Q1-2 10 0 1 2 0 12-2 2-10 0-2-1 0-12" fill="#fff8bf" stroke="#273728" stroke-width="1.5"/>
+</defs>
+<rect width="560" height="324" fill="var(--sky,#dfefdc)"/>
+<circle cx="435" cy="117" r="43" fill="var(--sun,#ffe17b)"/>
+<g fill="#fffdf0">
+ <path d="M330 125q1-11 18-13c7-22 34-17 37-3q19-1 24 16Z"/>
+ <path d="M45 119q-1-10 14-11c4-16 26-17 30 0q13-1 15 11Z"/>
+ <path d="M461 154q2-10 16-10c7-19 26-14 30-4q20-2 22 14Z"/>
+</g>
+<path fill="var(--hills,#bbd9ad)" d="M0 224 Q99 150 212 216T414 211Q488 171 560 185V287H0Z"/>
+<path fill="var(--near,#a3ca98)" d="M0 248Q65 214 133 251Q194 193 306 225T466 234Q510 206 560 238V285H0Z"/>
+<path fill="url(#air)" d="M0 0h560v324H0z"/>
+<g fill="none" stroke="#385738" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M0 281h560v43H0" fill="#ffedc7"/>
+ <path d="M0 291h560M30 309h49m15 0h5m204 5h36m141-7h44M167 298h14m194 3h16" stroke="#cba979" stroke-width="1.3"/>
+</g>
+<g fill="#784618" opacity=".18"><ellipse cx="137" cy="287" rx="76" ry="8"/><ellipse cx="298" cy="294" rx="77" ry="9"/><ellipse cx="439" cy="286" rx="61" ry="7"/></g>
+<g stroke-linejoin="round" stroke-linecap="round" stroke="#172d22" stroke-width="2.6">
+ <!-- rubber plant -->
+ <path d="M134 238Q123 182 148 96M132 206Q124 168 91 149M130 212Q134 189 176 160" fill="none" stroke-width="4"/>
+ <use href="#blade" transform="translate(134 145) rotate(-34) scale(.84 .97)" color="#428656"/>
+ <use href="#blade" transform="translate(138 145) rotate(37) scale(.88 1.02)" color="#8cbf64"/>
+ <use href="#blade" transform="translate(120 181) rotate(-61) scale(.88 1.04)" color="#90c96b"/>
+ <use href="#blade" transform="translate(148 190) rotate(54) scale(.94 .94)" color="#357b51"/>
+ <use href="#blade" transform="translate(127 218) rotate(-65) scale(.72 .75)" color="#559858"/>
+ <use href="#blade" transform="translate(136 224) rotate(60) scale(.64 .76)" color="#a8d474"/>
+ <path d="M81 221h100l-12 58q0 8-39 9-37 0-39-8Z" fill="#ff804c"/>
+ <path d="M87 230h89l-2 9H84M86 234l10 46q4 6 30 6l-14-54Z" fill="url(#dots)" stroke="none"/>
+ <rect x="76" y="215" width="110" height="17" rx="5" fill="#ff965c"/>
+ <path d="m105 259 7-5 8 5 8-5 8 5 8-5 8 5" stroke="#ffefd4" fill="none" stroke-width="5"/>
+ <!-- flowers -->
+ <path d="M285 246Q287 143 273 107M286 242Q298 190 329 157" stroke-width="4" fill="none"/>
+ <use href="#blade" transform="translate(285 196) rotate(-42) scale(.62 .71)" color="#91c75d"/>
+ <use href="#blade" transform="translate(296 213) rotate(61) scale(.58 .72)" color="#438d58"/>
+ <use href="#blade" transform="translate(282 225) rotate(-69) scale(.56 .72)" color="#58a560"/>
+ <use href="#petals" transform="translate(270 105) rotate(-9) scale(1.14)" color="var(--bloom,#fffdf0)"/>
+ <use href="#petals" transform="translate(331 150) rotate(12) scale(.81)" color="var(--bloom2,#ff8255)"/>
+ <g class="new">
+  <path d="M302 211Q367 152 365 88" fill="none" stroke-width="3.3"/>
+  <use href="#petals" transform="translate(365 90) rotate(15) scale(.73)" color="#fffceb"/>
+  <use href="#petals" transform="translate(233 187) scale(.48)" color="#ffb228"/>
+ </g>
+ <path d="M231 229q-10 67 55 67t55-67Z" fill="#ffca3c"/>
+ <path d="M232 233q-6 62 54 61-36-6-34-61Z" stroke="none" fill="url(#dots)"/>
+ <rect x="229" y="223" width="115" height="13" rx="6" fill="#ffda63"/>
+ <path d="M270 254v5m31-5v5m-24 7q9 10 17 0" stroke-width="4" fill="none"/>
+ <path d="M254 264h7m49 0h7" stroke="#f48345" stroke-width="6"/>
+ <!-- cactus -->
+ <path d="M421 228v-25q-36 0-36-28v-18c0-17 22-17 22 0v13q0 10 14 10v-44c0-33 45-33 45 0v37q14 0 14-15v-10c0-17 23-17 23 0v16q0 30-37 32v32Z" fill="#70b886"/>
+ <path d="M436 224v-85q0-15 7-20m10 105v-85q0-15-9-20" fill="none" stroke-width="1.5" stroke="#357756"/>
+ <path d="M422 226v-87q0-17 14-22-7 5-7 22v88Z" fill="url(#dots)" stroke="none"/>
+ <use href="#speck" x="395" y="163"/><use href="#speck" x="404" y="188"/><use href="#speck" x="430" y="147"/><use href="#speck" x="445" y="163"/><use href="#speck" x="445" y="201"/><use href="#speck" x="458" y="182"/><use href="#speck" x="491" y="158"/><use href="#speck" x="483" y="179"/>
+ <path d="M443 116c-30-6-22-26-6-12-6-23 18-23 12 0 18-15 24 5-6 12Z" fill="#fc856a"/>
+ <use class="new" href="#petals" transform="translate(495 133) scale(.52)" color="#ff8b99"/>
+ <path d="m394 226 12 53q4 11 70 5 4-1 5-7l10-51Z" fill="var(--pot,#a6b9ee)"/>
+ <path d="m396 227 11 52q2 4 19 5l-9-56Z" fill="url(#dots)" stroke="none"/>
+ <path d="m419 245 5 28m18-28v29m23-29-5 28" stroke="#fff6d8" stroke-width="7"/>
+ <rect x="390" y="218" width="105" height="15" rx="5" fill="var(--pot,#bbccff)"/>
+</g>
+<use href="#star" transform="translate(54 199)"/><use href="#star" transform="translate(379 70) scale(.72)"/><use href="#star" transform="translate(511 98) scale(.82)"/>
+<g class="new"><use href="#star" transform="translate(85 74)"/><use href="#star" transform="translate(208 117) scale(.8)"/><use href="#star" transform="translate(365 236)"/></g>
+</svg>

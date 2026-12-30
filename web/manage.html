@@ -1,0 +1,144 @@
+<dialog id="desk" aria-labelledby="deskTitle">
+ <div class="deskBar"><button id="deskHome" class="brand"><img src="@logo" alt="">DeployPop</button><div>
+  <button class="language">@icon(globe) {{EN|中文}}</button>
+  <button id="deskExit" hidden>{{退出登录|Sign out}}</button>
+  <button id="deskClose" data-label="返回官网|Back to site">@icon(close)</button>
+ </div></div>
+ <div class="deskBody">
+  <div id="deskAuth">
+   <span class="deskStamp">@icon(folder)</span>
+   <h2 id="deskTitle">{{我的应用|My apps}}</h2>
+   <p>{{首次验证邮箱即免费注册。已有网页？用发布时的邮箱登录。|Verify your email to sign up for free. For existing sites, use the email you published with.}}</p>
+   <form id="deskEmailForm"><label for="deskEmail">{{邮箱|Email}}</label>
+    <input id="deskEmail" placeholder="you@example.com" type="email" autocomplete="email" maxlength="254" required>
+    <button class="dp-button" data-variant="primary" data-size="form">{{发送验证码|Send code}} @icon(arrow)</button>
+   </form>
+   <form id="deskCodeForm" hidden>
+    <label for="deskCode">{{输入 8 位验证码|Enter the 8-digit code}}</label>
+    <input id="deskCode" type="text" required pattern="[0-9]{8}" inputmode="numeric" maxlength="8" autocomplete="one-time-code">
+    <button class="dp-button" data-variant="primary" data-size="form">{{查看我的应用|View my apps}} @icon(arrow)</button>
+    <div><button id="deskResend" type="button">{{重新发送|Resend}}</button><button id="deskChange" type="button">{{换一个邮箱|Change email}}</button></div>
+   </form>
+   <small>{{关闭后台即退出登录。|Closing this view signs you out.}}</small>
+  </div>
+  <div id="deskList" hidden>
+   <div class="deskLead"><div><h2>{{我的应用|My apps}}</h2><p id="deskIdentity"></p></div><button class="pill hot" id="deskNew">@icon(plus) {{发布新网页|Publish a site}}</button></div>
+   <div id="deskQuota"></div>
+   <div class="deskFilters">
+    <div id="deskTabs"><button data-tab="all" aria-pressed="true">{{全部|All}}</button><button data-tab="online" aria-pressed="false">{{运行中|Running}}</button><button data-tab="attention" aria-pressed="false">{{需关注|Needs attention}}</button></div>
+    <label>@icon(find)<input type="search" id="deskFind" data-label="搜索名称或地址|Search name or URL" maxlength="128"></label>
+    <button id="deskReload" data-label="刷新应用|Refresh apps">@icon(refresh)</button>
+   </div>
+   <div id="deskRows"></div>
+   <small id="deskFoot"></small>
+  </div>
+  <div id="deskMessage" role="status"></div>
+ </div>
+</dialog>
+<dialog id="appDetail" aria-labelledby="appName">
+ <div class="deskBar"><button id="appBack">@icon(chevron) {{我的应用|My apps}}</button><button id="appClose" data-label="关闭详情|Close details">@icon(close)</button></div>
+ <div class="appBody">
+  <h2 id="appName"></h2><p id="appMeta"></p>
+  <div id="appMessage" role="status"></div>
+  <div id="appLive">
+   <a id="appOpen" target="_blank" rel="noopener noreferrer"><span></span> @icon(external)</a>
+   <div id="heldAddress" hidden></div>
+   <div id="appActions">
+    <button id="appCheck" class="pill hot">@icon(send) {{检查并分享|Check & share}}</button>
+    <button id="appEdit" class="pill">@icon(up) {{原址更新|Update site}}</button>
+   </div>
+   <div id="accessBox" hidden>
+    <span id="accessHint" role="status"></span>
+    <button id="accessAction" type="button"></button>
+   </div>
+   <div id="liveAgent" class="agentHelp" hidden></div>
+   <div id="appShare" hidden>
+    <canvas id="appQR" role="img" data-label="网页二维码|Website QR code"></canvas>
+    <div><strong>{{桌面和手机首页检查通过|Desktop and mobile checks passed}}</strong>
+     <button id="appCopy">@icon(copy) {{复制链接|Copy link}}</button>
+     <button id="appSave">@icon(download) {{保存分享图|Save image}}</button>
+     <input id="appManual" data-label="手动复制|Copy manually" readonly hidden>
+    </div>
+   </div>
+   <div id="appUpdate" hidden>
+    <h3>{{用新文件更新此网页|Update this site}}</h3>
+    <p id="updateTarget"></p>
+    <div class="filePick"><button id="editPick">{{选择 HTML 或 ZIP|Choose HTML or ZIP}}</button><button id="editFolder">{{选择文件夹|Choose folder}}</button></div>
+    <input type="file" id="editFile" accept=".html,.htm,.zip" hidden><input type="file" id="editDir" webkitdirectory multiple hidden>
+    <div id="editReview" hidden>
+     <details><summary id="editSummary"></summary><ul id="editFiles"></ul></details>
+     <p id="editWarnings"></p>
+     <div id="editAgent" class="agentHelp" hidden></div>
+     <section id="editRepair" class="repairBox" aria-live="polite" hidden></section>
+     <label><input type="checkbox" id="editAgree">{{确认这些文件可公开，替换原地址上的网页。|Publish these files publicly at the existing address.}}</label>
+     <button id="editSubmit" class="pill hot" disabled>{{确认更新|Confirm update}}</button>
+    </div>
+   </div>
+   <section id="appTraffic" aria-labelledby="trafficTitle">
+    <div class="trafficLine"><h3 id="trafficTitle">{{访问统计|Traffic}}</h3>
+     <button id="trafficRefresh">@icon(refresh) {{刷新统计|Refresh stats}}</button>
+    </div>
+    <div id="trafficData"></div>
+    <small id="trafficStatus" role="status"></small>
+   </section>
+   <section id="customDomain" aria-labelledby="customTitle">
+    <h3 id="customTitle">{{独立域名|Custom domain}}</h3>
+    <form id="domainForm">
+     <p>{{每个应用可绑定一个你拥有的域名。原网址继续有效，浏览器里的数据不会自动迁移。|Connect one domain you own. The original URL stays available. Browser data stays at its original address.}}</p>
+     <label for="customHost">{{域名|Domain name}}</label>
+     <input id="customHost" type="text" inputmode="url" autocomplete="off" spellcheck="false" autocapitalize="none" maxlength="241" required placeholder="www.example.com">
+     <button class="pill dark" id="domainAdd">{{获取 DNS 记录|Get DNS records}}</button>
+    </form>
+    <div id="domainInfo" hidden>
+     <strong id="domainName"></strong>
+     <a id="domainVisit" hidden target="_blank" rel="noopener noreferrer">{{打开网站|Visit site}} @icon(external)</a>
+     <details id="dnsDetails">
+      <summary>{{设置 DNS 记录|DNS setup}}</summary>
+      <p>{{在域名服务商处添加以下两条记录，保留 TXT 以便定期验证。若服务商自动补全域名，只填主机前缀，根域名用 @。|Add both records at your DNS provider. Keep the TXT record for future checks. If your provider appends the zone, enter just the prefix or @ for the root.}}</p>
+      <div id="dnsRecords"></div>
+      <p>{{请使用纯 DNS 解析。改动已有记录可能影响原网站，保存后请等待解析生效。|Use DNS only. Changing existing records can affect your current site. Allow time for DNS changes to take effect.}}</p>
+     </details>
+    </div>
+    <p id="domainStatus" role="status"></p>
+    <div id="domainButtons" hidden>
+     <button id="domainVerify" class="pill dark">{{验证 DNS|Verify DNS}}</button>
+     <button id="domainRemove">{{解除绑定|Disconnect}}</button>
+    </div>
+   </section>
+   <div id="domainSettings">
+    <h3>{{网页地址|Web address}}</h3>
+    <p id="boundDomain" hidden></p>
+    <div id="domainBox">
+     <p>{{原地址继续有效。新名字绑定后不能更换。保存在浏览器里的数据不会跟着迁移。|The original URL still works. This name is permanent. Browser data stays at the old address.}}</p>
+     <div id="deskChoice"></div>
+     <button id="bindDomain" class="pill dark">{{绑定这个地址|Bind this address}}</button>
+    </div>
+   </div>
+  </div>
+  <button id="resumeUpdate" hidden>{{继续查询|Resume check}}</button>
+  <div id="appHistory"><h3>{{发布记录|Release history}}</h3><div id="revisions"></div></div>
+  <section id="deleteArea" hidden>
+   <button id="deleteStart" aria-expanded="false" aria-controls="deletePanel">{{删除应用|Delete app}}</button>
+   <p id="deleteBusy" hidden>{{发布结束后才可以删除应用。请稍后重新打开详情。|Wait for publishing to finish, then reopen the app to delete it.}}</p>
+   <div id="deletePanel" hidden>
+    <h3>{{永久删除这个应用？|Permanently delete this app?}}</h3>
+    <strong id="deleteName"></strong>
+    <small id="deleteAddress"></small>
+    <p>{{删除后立即释放名额，所有版本和访问统计都无法恢复。所有链接将失效，独立域名会解绑，自选子域名不能再次使用。|This frees your slot immediately. All versions and traffic data become unavailable permanently. Links stop working, custom domains disconnect and the subdomain stays reserved.}}</p>
+    <label id="deleteWarning" hidden><input id="deleteData" type="checkbox"><span>{{我已备份所需数据，同意永久删除关联的数据库、文件和附件。|I have backed up what I need. Permanently delete the associated database, files and attachments.}}</span></label>
+    <label for="deleteText">{{请输入「删除」确认|Type DELETE to confirm}}</label>
+    <input id="deleteText" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="12">
+    <div class="deleteButtons">
+     <button id="deleteCancel" class="pill">{{取消|Cancel}}</button>
+     <button id="deleteConfirm" class="pill" disabled>{{永久删除|Delete permanently}}</button>
+    </div>
+    <p id="deleteStatus" role="status"></p>
+   </div>
+  </section>
+ </div>
+</dialog>
+<template id="domainTemplate">
+ <div class="nameLine"><input autocapitalize="none" spellcheck="false" autocomplete="off" maxlength="32" data-label="子域名|Subdomain" aria-label="子域名"><span>.apps.deploypop.com</span></div>
+ <div class="nameOptions"><button type="button" class="suggest">@icon(refresh) {{换一个推荐|Suggest another}}</button><button type="button" class="checkName">{{检查可用性|Check availability}}</button></div>
+ <small class="nameResult" role="status"></small>
+</template>

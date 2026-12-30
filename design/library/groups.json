@@ -1,0 +1,9 @@
+{
+ "操作与导航": "button split-button copy-button text-with-copy-button tabs switch toggle theme-switcher breadcrumbs pagination load-more-button keyboard-input",
+ "表单与选择": "input clearable-input search-input textarea label checkbox radio choicebox select combobox multi-select slider calendar address-input fieldset feedback destructive-confirmation-input",
+ "菜单与浮层": "menu dots-menu context-menu command-menu modal destructive-action-modal drawer sheet tooltip context-card relative-time-card toast",
+ "数据与布局": "table entity filter-params file-tree grid separator collapse show-more scroller description middle-truncate gauge pie-gauge progress",
+ "状态与反馈": "badge pill status-dot banner project-banner note error error-card empty-state skeleton spinner loading-dots",
+ "代码与媒体": "code code-block snippet json-view avatar book browser phone video",
+ "DeployPop 扩展": "file-drop otp chart"
+}

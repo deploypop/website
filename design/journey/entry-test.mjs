@@ -1,0 +1,53 @@
+import {chromium} from 'playwright-core'
+import assert from 'node:assert/strict'
+const browser=await chromium.launch({channel:'chrome'})
+try {
+ const p=await browser.newPage({offline:true,viewport:{width:1280,height:720}})
+ const target=new URL('../../dist/DeployPop-Experience-v0.7.html',import.meta.url).href
+ const errors=[]
+ p.on('pageerror',e=>errors.push(e.message))
+ p.on('request',r=>{if(/^https?:/.test(r.url()))errors.push(r.url())})
+ p.setDefaultTimeout(4000)
+ const cmd=name=>p.locator('[data-cmd="'+name+'"]:visible').first().click()
+ const wait=name=>p.locator('[data-page="'+name+'"]:visible').waitFor()
+ const link=name=>p.locator('a[href="#'+name+'"]:visible').first().click()
+ await p.goto(target);await wait('home')
+ await link('faq');await p.locator('#faq summary').first().click()
+ assert.equal(await p.locator('#faq details[open]').count(),1)
+ await link('home');await cmd('webExamples');await p.locator('.pitch h1').click()
+ assert(await p.locator('#webFly').isHidden())
+ const dataTransfer=await p.evaluateHandle(()=>{
+  const dt=new DataTransfer()
+  dt.items.add(new File(['<title>本地测试</title><h1>自带网页</h1>'],'sample.html',{type:'text/html'}))
+  return dt
+ })
+ const zone=p.locator('.pitch')
+ await zone.dispatchEvent('dragover',{dataTransfer})
+ assert(await p.locator('body.dragPage').count())
+ await zone.dispatchEvent('drop',{dataTransfer});await wait('review')
+ await p.frameLocator('.stage iframe').getByText('自带网页').waitFor()
+ await cmd('backFromDraft');await wait('drop');await link('review');await wait('review')
+ await cmd('backFromDraft');await cmd('removeDraft');await cmd('discardDraft')
+ assert.equal(await p.locator('.resume:visible').count(),0)
+ await cmd('sample0');await wait('review')
+ await cmd('openTrial');await link('review');await wait('review')
+ await p.fill('#projectName','修改后的名字');await cmd('openTrial')
+ assert.match(await p.locator('.trialName').innerText(),/修改后的名字/)
+ await cmd('claim');await wait('signup')
+ await link('login');await wait('login')
+ const submit=()=>p.locator('button[type=submit]').click()
+ await submit();await wait('verify')
+ const code=await p.locator('.demoMail code').innerText()
+ await p.locator('#otp').evaluate((el,value)=>{
+  const dt=new DataTransfer();dt.setData('text',value.slice(0,4)+' '+value.slice(4))
+  el.dispatchEvent(new ClipboardEvent('paste',{clipboardData:dt,bubbles:true,cancelable:true}))
+ },code)
+ assert.equal(await p.inputValue('#otp'),code)
+ await submit();await wait('review')
+ assert.match(await p.locator('#slugNote').innerText(),/已被使用/)
+ await p.selectOption('#destination','0')
+ await p.check('#agree');await p.selectOption('#destination','1')
+ assert(!await p.isChecked('#agree'))
+ assert.deepEqual(errors,[])
+ console.log('FAQ, outside click, drag-and-drop, resume/discard, rename, login, paste, conflict, reconfirm OK')
+} finally {await browser.close()}

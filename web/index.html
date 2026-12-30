@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="zh-CN" class="dp-ui" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeployPop · 把网页分享给朋友</title><link rel="icon" href="@logo"><style>/*css*/</style>
+</head>
+<body id="top">
+<header class="wrap siteNav">
+<a href="#top" class="brand"><img src="@logo" alt="">DeployPop</a>
+<nav id="siteLinks"><a href="#install">{{Agent 使用指南|Agent guide}}</a><a href="#how">{{拖拽演示|Walkthrough}}</a><a href="#made">{{示例|Examples}}</a><a href="#after">{{发布之后|Manage}}</a><a href="#faq">{{常见问题|FAQ}}</a></nav>
+<div class="tools">
+<button class="language">@icon(globe) {{EN|中文}}</button>
+<button id="theme" aria-label="切换到浅色"><svg class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" fill="none" aria-hidden="true"><g><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg></button>
+<button class="dp-button" id="myApps"><span class="whenOut">{{登录|Sign in}}</span><span class="whenIn">@icon(grid) {{我的应用|My apps}}</span></button>
+<button class="dp-button" data-variant="primary" id="publishAnother" hidden>@icon(plus) {{再发一个|Publish another}}</button>
+<button id="navMenu" aria-expanded="false" aria-controls="siteLinks" data-label="导航菜单|Navigation">@icon(menu)@icon(close)</button>
+</div></header>
+<main>
+<div id="upload">
+@review
+<section class="hero">
+<svg class="ribbons" aria-hidden="true" viewBox="0 0 1200 560" preserveAspectRatio="none">@ribbons</svg>
+<div class="wrap launch">
+<div class="lead">
+<h1>{{把电脑里的网页<br>变成一个链接|Turn your page<br>into a link}}<i>.</i></h1>
+<p>{{不用买服务器，也不用配置域名。发布后，朋友点开链接就能用。|No server or domain to set up. Once you publish, anyone with the link can open your page.}}</p>
+<div id="drop">
+<strong>@icon(send) {{把网页拖到这里|Drop your website here}}</strong>
+<small>{{先在本机预览，确认公开后才上传。|Preview locally. Only upload after approval.}}</small>
+<div class="fileActions"><button class="dp-button" id="pickFile">{{选择 HTML 或 ZIP|Choose HTML or ZIP}}</button><button class="dp-button" id="pickFolder">{{选择文件夹|Choose folder}}</button>
+<button id="trySample">{{试用示例|Sample}} @icon(arrow)</button></div>
+ <input hidden type="file" id="webFile" accept=".html,.htm,.zip">
+ <input hidden type="file" id="webFolder" webkitdirectory multiple>
+ <small class="limits">{{支持静态网页，最多 500 个文件，解压后 24 MB 以内。|Static sites up to 500 files and 24 MB unpacked. }}</small>
+ <div id="fileError" role="alert"></div><a href="#install" id="skillLink" hidden>{{用自己的 Agent 检查项目|Check with your agent}} @icon(arrow)</a>
+ <button id="copyProblem" hidden>@icon(copy) {{复制问题给 AI|Copy issue for AI}}</button><small id="problemStatus" role="status"></small>
+
+</div>
+</div>
+<div class="dp-panel composer" id="agent">
+<div class="composerTop"><h2>@icon(note) {{让 Agent 帮你发布|Publish with your agent}}</h2><a href="#install">{{看步骤|How it works}} @icon(arrow)</a></div>
+<p class="destination">{{在 <b>Codex</b> 或 <b>Claude Code</b> 里打开项目，把这句话发到当前对话。|Open your project in <b>Codex</b> or <b>Claude Code</b> and send this in the current chat.}}</p>
+<div class="promptBox">
+<div class="taskPick" role="group" data-label="选择操作|Choose an action"><button data-task="publish" aria-pressed="true">{{发布网页|Publish}}</button><button data-task="check" aria-pressed="false">{{只检查文件|Check files only}}</button></div>
+<p id="agentPrompt"></p>
+<button class="dp-button" data-variant="primary" data-size="hero" id="copyAgent" data-clip="agentPrompt">@icon(copy)<span></span></button>
+</div>
+<p id="copyResult" role="status"></p>
+<a href="#offlineGuide" id="fallbackGuide">{{Agent 无法打开链接？|Can’t open the link?}} @icon(arrow)</a>
+</div></div>
+</section></div>
+<section class="wrap walkthrough" id="install">
+<div class="sectionHead"><h2>{{发一句话，<br>在浏览器里确认|One prompt.<br>Approve in your browser.}}</h2>
+<p>{{Agent 会准备工具并检查文件。你不用手动安装 Skill，也不用新开对话。首次发布需要在本机浏览器验证邮箱。|Your agent sets up the tools and checks your files in the same chat. No manual skill setup. Verify your email in your local browser on first use.}} <a href="#agent" id="firstPrompt">{{回到发布指令|Back to prompt}} @icon(up)</a></p></div>
+<ol class="pathSteps">
+<li><span>01</span><h3>{{把指令发给 Agent|Send the prompt}}</h3>
+<p>{{在存放网页的项目里粘贴并发送。Agent 会读取部署手册，复用已有工具，或在项目外临时安装 DeployPop。|Paste and send in the project that contains your site. Your agent reads the guide and uses the existing skill or installs DeployPop temporarily outside your project.}}</p>
+<small>{{需要能访问本机文件、运行命令的 Agent，以及 Node.js 20+ 和 npm。工具权限由你的客户端控制。|Requires a local agent with file and command access, Node.js 20+ and npm. Your client controls tool permissions.}}</small></li>
+<li><span>02</span><h3>{{Agent 在本机检查|Your agent checks locally}}</h3>
+<p>{{检查哪些文件会上传、图片和样式是否缺失。检查通过会自动打开浏览器。发现风险时，Agent 会停下来说明原因。|Your agent checks the file list and looks for missing assets. If checks pass, the browser opens automatically. Risks stop the process for review.}}</p>
+<small>{{只想看清单？选择「只检查文件」，无需登录，也不会上传。|Choose “Check files only” for a local file list without sign-in or upload.}}</small></li>
+<li><span>03</span><h3>{{确认公开，等网址发回来|Approve and get your link}}</h3>
+<p>{{核对账号、目标和文件。确认后才上传，发布后任何人都能访问。首页验收通过，Agent 会把网址发回原对话。|Check the account, target and files. Approval starts the upload and makes the site public once published. Your agent returns the link after homepage verification.}}</p>
+<small>{{保持系统凭据库解锁。验证码只填在浏览器里。检查首页需要 Chrome。|Keep your system credential store unlocked. Enter codes only in the browser. Homepage checks need Chrome.}}</small></li>
+</ol>
+<div class="helpLinks"><a id="guideLink" href="/deploy" target="_blank" rel="noopener">{{查看 Agent 手册|Agent guide}} @icon(external)</a><a href="#start">{{找不到项目文件？|Can’t find your project?}}</a><a href="#cli">{{用终端发布|Use the CLI}} @icon(arrow)</a></div>
+<details id="offlineGuide"><summary>{{Agent 无法读取手册？|Can’t open the guide in your agent?}}@icon(plus)</summary>
+<p>{{复制包含手册全文的指令，发到同一个项目对话。如果已经在等待确认或上传，请先查看原任务的结果，避免重复发布。|Copy the prompt with the full guide and paste it into your project chat. If an earlier request is pending or uploading, check it first to avoid publishing twice.}}</p>
+<button class="dp-button" id="copyGuide" data-clip="guideText">@icon(copy) <span></span></button>
+<textarea id="guideText" readonly hidden data-label="含手册的指令|Prompt with guide"></textarea>
+<p id="guideResult" role="status"></p></details>
+<details id="cli"><summary>{{终端命令与修复指令|Terminal commands and a repair prompt}}@icon(plus)</summary>
+<div class="setups"><article class="setup"> <div class="fix"><b>{{网页有问题？让 AI 在本机修好再发|Something broken? Let your AI fix it locally first}}</b>
+  <div class="say sayRow"><p>{{用 DeployPop 自动修复这个项目的发布问题，保留我已有改动，复检后告诉我结果，先别发布。|Use DeployPop to fix the publishing problems in this project. Preserve my changes and test mobile and desktop locally. Don’t publish yet.}}</p><button data-copy data-label="复制这句话|Copy prompt">@icon(copy)</button></div>
+  <small>{{需要 Skill 0.5.0 或更高版本。AI 默认最多改三轮，改完请看一遍改动。|Requires Skill 0.5.0 or newer. Your AI makes three rounds of edits at most. Review the changes afterwards.}}</small></div>
+ <a class="docLink" href="https://github.com/deploypop/skills" target="_blank" rel="noopener">{{Skill 说明与更新|Skill docs and updates}} @icon(external)</a>
+</article>
+<article class="setup">
+ <header><span class="chip">CLI</span><h3>{{在终端里发布|Publish from a terminal}}</h3><p>{{适合习惯命令行的人，不用提前安装。|For people who like the command line. Nothing to install first.}}</p></header>
+ <ol>
+  <li><b>{{在网页所在的文件夹打开终端，先看会上传什么|Open a terminal in your page’s folder and check the files}}</b>
+   <div class="command"><code>npx deploypop preview</code><button data-copy data-label="复制命令|Copy command">@icon(copy)</button></div>
+   <small>{{只在本机列出文件，不上传，无需登录。|Lists files on your device without uploading or signing in.}}</small></li>
+  <li><b>{{发布网页|Publish the page}}</b>
+   <div class="command"><code>npx deploypop deploy</code><button data-copy data-label="复制命令|Copy command">@icon(copy)</button></div>
+   <small>{{第一次运行时输入邮箱和邮件里的验证码，核对文件后确认。看到「可分享」就能复制链接。|On the first run, enter your email and the code from your inbox, then review and confirm. Copy the link when it says ready to share.}}</small></li>
+  <li><b>{{之后查看结果或找回链接|Check the result or find the link later}}</b>
+   <div class="command"><code>npx deploypop status</code><button data-copy data-label="复制命令|Copy command">@icon(copy)</button></div>
+   <small>{{改了网页，在同一个文件夹再运行一次 npx deploypop deploy，原来的链接会更新。|Changed the page? Run npx deploypop deploy again in the same folder to update the same link.}}</small></li>
+ </ol>
+ <a class="docLink" href="https://github.com/deploypop/cli" target="_blank" rel="noopener">{{CLI 说明与更新|CLI docs and updates}} @icon(external)</a>
+</article>
+</div>
+<p class="supports">{{支持带 index.html 的静态网页、Vite 项目、带 start 脚本的 Node.js 应用和单模块 Go 项目。Node.js 应用可以免费带一个 SQLite、MySQL 或 PostgreSQL 数据库。|Works with static folders that have index.html, Vite projects, Node.js apps with a start script and single-module Go projects. A Node.js app can include one free SQLite, MySQL or PostgreSQL database.}}</p>
+
+</details></section>
+<section class="wrap tour" id="how">
+<div class="sectionHead"><h2>{{拖进来，修一下，发出去|Drop it, fix it, send it}}</h2>
+<p>{{假设你给一起跑步的朋友做了个配速计算器。|Say you built a pace calculator for your running friends. }}{{动画演示操作流程，实际界面以当前页面为准。文件、邮箱、网址和验证码都是虚构的。|An illustration of the steps. The current interface may differ. The file, email, address and code are made up.}}</p></div>
+<div class="tourStage" data-scene="0" data-auth="email" aria-hidden="true">
+ <span class="tTag">{{演示动画|Animation}}</span>
+ <div class="tWin">
+  <div class="tBar"><i></i><b>@icon(lock) hello.apps.deploypop.com</b></div>
+  <div class="tView">
+   <div class="tScreen tDrop">
+    <strong>{{网页做好了？发给朋友看看|Made a website? Share it with friends.}}</strong>
+    <div class="tZone"><b>{{把做好的网页拖到这里|Drop your website here}}</b><span>{{先在本机预览，确认公开后才上传|Preview here. Upload only after you confirm.}}</span><em class="tBtn">{{选择 HTML 或 ZIP|Choose HTML or ZIP}}</em></div>
+   </div>
+   <div class="tScreen tReview">
+    <div class="tPrev"><div class="tPrevBar">@icon(lock) {{本机预览|On this device}}<code>index.html</code></div>
+     <div class="tPoster"><img alt="" src="@shot(sunset-pace)"><span class="tMissing">@icon(close) {{图片没找到|Image not found}}</span></div></div>
+    <div class="tSide">
+     <b class="tName">sunset-run.zip</b><small>{{4 个文件 · 5 KB|4 files · 5 KB}}</small>
+     <div class="tIssue"><b class="bad">{{发现 1 处路径问题|1 path problem found}}</b><b class="good">@icon(check) {{已修复 1 处 · 仅本机|1 fix applied here}}</b><code><s>Track.SVG</s> → track.svg</code><em class="tBtn tFix">{{AI 一键修复|Apply AI fixes}}</em><em class="tUndo">{{撤销修复|Undo fixes}}</em></div>
+     <div class="tAuth">
+      <div class="tStep tStepEmail"><label>{{邮箱|Email address}}</label><div class="tField" id="tEmailBox"><span id="tEmail"></span><i></i></div><em class="tBtn tSend">{{发送验证码|Send code}}</em></div>
+      <div class="tStep tStepCode"><label>{{输入邮件里的 8 位验证码|Enter your 8-digit email code}}</label><div class="tField" id="tCodeBox"><span id="tCode"></span><i></i></div><em class="tBtn tVerify">{{验证邮箱|Verify email}}</em></div>
+      <div class="tStep tStepGo"><label>{{网页地址|Web address}}</label><div class="tField"><span>sunset-run</span><small>.apps.deploypop.com</small></div><div class="tAgree"><i>@icon(check)</i><span>{{我已核对清单，确认全部文件可以公开。|I have reviewed the list. All files can be made public.}}</span></div><em class="tBtn hot tGo">{{确认公开发布|Publish publicly}}</em></div>
+     </div>
+    </div>
+   </div>
+   <div class="tScreen tDone">
+    <div class="tCard"><span class="tLive"><i>@icon(check)</i>{{发布成功|Published}}</span><strong>{{日落跑道|Sunset Run}}</strong><p>{{有链接的人都能打开，无需登录。|Anyone with the link can open it. No sign-in.}}</p><code>https://sunset-run.apps.deploypop.com</code><div><em class="tBtn hot tCopy"><span class="a">@icon(copy) {{复制链接|Copy link}}</span><span class="b">@icon(check) {{已复制|Copied}}</span></em><em class="tBtn line">{{打开网页|Open page}} @icon(external)</em></div></div>
+   </div>
+  </div>
+ </div>
+ <div class="tFile">@icon(folder) sunset-run.zip</div>
+ <div class="tPhone"><div class="tChat"><span class="tGroup">{{周末一起跑|Weekend runners}}</span><span class="tAsk">{{今天 5 公里，配速多少？|5K today. What pace?}}</span><span class="tLink"><img alt="" src="@shot(sunset-pace)"><b>{{日落跑道 · 配速计算器|Sunset Run · pace calculator}}</b><small>sunset-run.apps.deploypop.com</small></span></div><div class="tPage"><span class="tAddr">@icon(lock) sunset-run.apps.deploypop.com</span><img alt="" src="@shot(sunset-pace)"></div></div>
+ <svg class="tCursor" viewBox="0 0 28 34" fill="#16120e" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><path d="M3 2L25 18L15 19L20 29L14 32L9 21L2 28Z"/></svg>
+</div>
+<div class="tourFoot">
+ <div class="tourSteps"><button><span>{{拖入网页|Drop the page}}</span></button><button><span>{{修好问题|Fix problems}}</span></button><button><span>{{验证邮箱，确认公开|Verify email and confirm}}</span></button><button><span>{{复制链接|Copy the link}}</span></button><button><span>{{朋友手机打开|A friend opens it}}</span></button></div>
+ <button class="tourToggle" data-label="暂停演示|Pause animation">@icon(pause)@icon(play)</button>
+</div>
+</section>
+<section class="wrap made" id="made">
+<div class="sectionHead"><h2>{{这些网页已经上线，<br>点开就能用|These pages are live. Open one.}}</h2>
+<p>{{都是用 DeployPop 发布的示例作品，内容为虚构。不用登录，手机也能打开。|Sample pages published with DeployPop, with fictional content. No sign-in, and they work on phones.}}</p></div>
+<div class="gallery">
+<a target="_blank" rel="noopener noreferrer" href="https://56ee356c-1a11-4fef-87be-e34c78bb7927.apps.deploypop.com/"><img loading="lazy" alt="" src="@shot(mountain-minute)"><strong>{{山间专注钟|Mountain Minute}}</strong><span>{{专注计时器|Focus timer}} @icon(external)</span></a>
+<a target="_blank" rel="noopener noreferrer" href="https://489f1e4a-7adc-447f-87dc-8e67862000b2.apps.deploypop.com/"><img loading="lazy" alt="" src="@shot(sunset-pace)"><strong>{{日落跑道|Sunset Run}}</strong><span>{{配速计算器|Pace calculator}} @icon(external)</span></a>
+<a target="_blank" rel="noopener noreferrer" href="https://59a91dfa-a31b-40fb-a57b-f05655e91ba9.apps.deploypop.com/"><img loading="lazy" alt="" src="@shot(pour-notes)"><strong>{{一杯手冲|Pour Notes}}</strong><span>{{手冲配方|Pour-over recipe}} @icon(external)</span></a>
+<a target="_blank" rel="noopener noreferrer" href="https://72f1eb83-568c-4e5b-896d-a17fe00222c3.apps.deploypop.com/"><img loading="lazy" alt="" src="@shot(harbour-colours)"><strong>{{海港色票|Harbour Colours}}</strong><span>{{海港配色|Colour palettes}} @icon(external)</span></a>
+</div>
+</section>
+<section class="wrap after" id="after">
+<div class="sectionHead"><h2>{{发布前帮你查，<br>发布后归你管|We check before you publish. You stay in charge after.}}</h2>
+<p>{{用发布时的邮箱登录「我的应用」，就能找回每一个网页。|Sign in to My apps with the email you published with to find every page.}}</p></div>
+<div class="afterGrid">
+<article class="mend">
+ <span class="chip hotChip">{{发布前|Before publishing}}</span>
+ <h3>{{图片不显示？修好再发|Broken image? Fix it before you publish}}</h3>
+ <p>{{拖入网页后，官网会找出写错的图片和样式路径，以及缺少的手机屏幕设置。点「AI 一键修复」，预览马上更新。可以撤销，原文件不会被改动。|After you drop a page, we flag wrong image and stylesheet paths and a missing phone screen setting. Click Apply AI fixes and the preview updates. You can undo it, and your original files stay untouched.}}</p>
+ <div class="mendList" role="img" data-label="修复结果示意|Illustration of a repair result">
+  <div><i>@icon(check)</i><code>Cover.JPG</code>@icon(arrow)<code>cover.jpg</code></div>
+  <div><i>@icon(check)</i><code>style.css</code>@icon(arrow)<code>css/style.css</code></div>
+  <div><i>@icon(check)</i><span>{{补上手机屏幕宽度设置|Phone screen width setting added}}</span></div>
+  <small>{{示意，文件名为虚构|Illustration with made-up file names}}</small>
+ </div>
+ <small>{{目前只修静态网页的资源路径和手机屏幕设置。Vite、Node.js 和业务逻辑的问题，可以下载诊断单，交给本机的 Codex 或 Claude Code。|It currently fixes resource paths and the phone screen setting on static pages. For Vite, Node.js or logic problems, download the report and hand it to Codex or Claude Code on your computer.}}</small>
+</article>
+<div class="keep">
+ <span class="chip">{{发布后|After publishing}}</span>
+ <ul>
+  <li>@icon(up)<div><b>{{网页改了，在原网址更新|Changed the page? Update it at the same address}}</b><p>{{重新上传或再运行一次发布命令，不占新名额。|Upload again or re-run the publish command. It doesn’t use another slot.}}</p></div></li>
+  <li>@icon(chart)<div><b>{{看有多少人打开|See how many people opened it}}</b><p>{{今日浏览、近七天趋势和电脑、手机占比。访客数是估算，不给访客写跟踪 Cookie。|Views today, a seven-day trend and the desktop and mobile split. Visitor counts are estimates, and visitors get no tracking cookie.}}</p></div></li>
+  <li>@icon(power)<div><b>{{暂时下线，或者永久删除|Take it offline for a while, or delete it}}</b><p>{{下线后数据和网址都保留，随时恢复。删除不能撤销，会释放名额。|Going offline keeps your data and address until you restore it. Deleting can’t be undone and frees the slot.}}</p></div></li>
+  <li>@icon(globe)<div><b>{{换成自己的域名|Use your own domain}} <em>{{新|New}}</em></b><p>{{按页面给出的 DNS 记录设置，验证后生效，原网址照常可用。目前只支持直连，不支持代理模式。|Add the DNS records shown, verify, and it goes live. Your original address keeps working. Direct connections only for now, with no proxy mode.}}</p></div></li>
+ </ul>
+ <button class="pill ghost" id="openApps">@icon(grid) {{打开我的应用|Open My apps}}</button>
+</div>
+</div>
+</section>
+<section class="wrap start" id="start">
+<div class="startHead"><h2>{{你的网页<br>现在在哪里？|Where’s your webpage now?}}</h2>
+<p>{{选一个最像你的情况，看看下一步怎么做。|Choose where you’re starting from for a step-by-step guide.}}</p></div>
+<div class="choices">
+<button data-guide="0"><svg viewBox="0 0 92 86" aria-hidden="true"><g transform="rotate(9 50 40)"><path fill="#197c5e" d="M21 31h63v30Q84 69 75 69H72V80L57 69H21Z"/><rect x="25" y="24" width="59" height="42" rx="13" fill="#69d6ad"/></g><g transform="rotate(-10 32 32)"><path fill="#34bc90" d="M4 24q0-13 14-13h34q13 0 13 13v18q0 13-13 13H28L14 66V55Q4 53 4 42Z"/><path fill="#fffdf2" d="M36 15Q38 30 52 32Q38 34 36 48Q33 34 20 32Q33 30 36 15"/></g></svg>
+<span>{{还在 AI 对话里|In an AI chat}}</span>@icon(arrow)</button>
+<button data-guide="1"><svg viewBox="0 0 92 86" aria-hidden="true"><g transform="rotate(-7 46 42)"><path d="M6 21q0-7 7-7h18l9 8h38q6 0 6 6v42H6Z" fill="#ed580c"/><rect fill="#ffdca4" x="13" y="22" width="62" height="48" rx="3" transform="rotate(13 45 45)"/><rect fill="white" x="14" y="25" width="62" height="44" rx="3"/><path fill="#ff9a29" d="M4 39q-1-6 6-6h71q6 0 5 6l-3 30q0 6-7 6H14q-7 0-7-6Z"/><path d="M33 54q0 10 11 10t11-10M34 46v2m20-2v2" stroke="#fffbef" fill="none" stroke-width="3.2" stroke-linecap="round"/></g></svg>
+<span>{{存在电脑文件夹里|In a folder}}</span>@icon(arrow)</button>
+<button data-guide="2"><svg viewBox="0 0 92 86" aria-hidden="true"><g transform="rotate(8 46 43)"><rect fill="#a7a5ff" x="9" y="12" width="73" height="62" rx="9"/><path fill="#645bd4" d="M9 25h73v40q0 9-9 9H18q-9 0-9-9Z"/><path d="M18 19h1m6 0h1m6 0h1M33 41l-9 8 9 8m25-16 9 8-9 8M49 36l-8 25" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/></g></svg>
+<span>{{只能在自己电脑上打开|Only runs on my computer}}</span>@icon(arrow)</button>
+</div>
+<p class="beta">{{无需登录，先|Before signing in, }}<a download="sunset-run.zip" href="#start" id="sampleLink">{{下载日落跑道示例|download the Sunset Run sample}}</a>{{，把 ZIP 拖到本页顶部试试看。| and drop the ZIP at the top of this page.}}</p>
+</section>
+<section class="wrap rows" id="faq">
+<h2>{{常见问题|FAQ}}</h2>
+<div>
+<details><summary>{{我的文件会怎样？|What happens to my files?}}@icon(plus)</summary><p>{{拖入后，文件先留在你的浏览器里，只用来预览和检查。登录并确认公开后，才会上传清单里的文件。|After you drop them, your files stay in your browser for preview and checks. Only the files on the list are uploaded, after you sign in and confirm public access.}}</p></details>
+<details><summary>{{需要手动安装 DeployPop 吗？|Do I need to install DeployPop?}}@icon(plus)</summary><p>{{不需要手动安装。用能运行本机命令的 Agent 打开项目，发出一条发布指令。已有官方 Skill 时直接复用，否则临时准备命令行工具。若本机缺少 Node.js 20+、npm 或浏览器，Agent 会告诉你缺少什么。|No manual setup is needed for DeployPop. Send one prompt in your local agent. It reuses an existing official skill or sets up a temporary CLI. Missing Node.js 20+, npm or a browser? The agent will tell you.}} <a href="#agent">{{查看指令|See prompt}} @icon(arrow)</a></p></details>
+<details><summary>{{我只有网页聊天工具怎么办？|What if I only have a web chat?}}@icon(plus)</summary><p>{{如果它无法访问你电脑上的文件或打开本机浏览器，请先导出 HTML 或静态网页 ZIP，再回到顶部拖入。|If your chat can’t access local files or open your desktop browser, export an HTML file or static site ZIP and drop it here.}}</p></details>
+<details><summary>{{免费能发布多少个应用？|What can I publish for free?}}@icon(plus)</summary><p>{{每个账号有 10 个静态网页名额（含 Vite 静态站）和 1 个后端名额（Node.js 或 Go）。只有 Node.js 可选配一个托管数据库。原址更新不额外占名额。|Each account includes 10 static sites (including static Vite builds) and one backend (Node.js or Go). Only Node.js supports a managed database. Updating an existing site uses no extra slot.}}</p></details>
+<details><summary>{{图片或样式显示不出来，能帮我修吗？|Can you fix a page with missing images or styles?}}@icon(plus)</summary><p>{{能修一部分。拖入静态网页后，官网可以一键修正写错的图片和样式路径，补上手机屏幕设置，原文件不变。其他问题可以下载诊断单，交给本机的 Codex 或 Claude Code，用 DeployPop Skill 修改并复检。官网不会直接操作你的 AI 工具。|Partly. For static pages, this site can fix wrong image and stylesheet paths and add the phone screen setting in one click, leaving your original files unchanged. For other problems, download the report and hand it to Codex or Claude Code on your computer to fix and recheck with the DeployPop skill. This site never controls your AI tool.}}</p></details>
+<details><summary>{{发布后还能修改、下线或删除吗？|Can I change, pause or delete a page later?}}@icon(plus)</summary><p>{{可以。在「我的应用」里可以原址更新、暂时下线再恢复，或永久删除。下线期间名额仍然占用，数据和网址保留。删除不能撤销，原网址不会再分配给别人。|Yes. In My apps you can update a page in place, take it offline and restore it, or delete it for good. An offline page keeps its slot, data and address. Deleting can’t be undone, and the old address is never given to anyone else.}}</p></details>
+<details><summary>{{能用我自己的域名吗？|Can I use my own domain?}}@icon(plus)</summary><p>{{可以。打开「我的应用」里已发布的网页，在「独立域名」填入域名，再到域名服务商添加页面给出的 TXT 和 A 记录，子域名也可以用 CNAME。每个应用绑定一个域名，目前不支持通配符和代理模式。这项功能刚上线。|Yes. Open a published page in My apps, enter your domain under Custom domain, then add the TXT and A records shown at your DNS provider. Subdomains can use a CNAME. Each app takes one domain, without wildcards or proxy mode for now. This feature has just launched.}}</p></details>
+<details><summary>{{我需要注册吗？|Do I need an account?}}@icon(plus)</summary><p>{{本地预览和访问公开网页都不用登录。首次发布时填写邮箱和邮件里的 8 位验证码，自动创建免费账号。以后用同一个邮箱登录即可。|Previewing and visiting public pages require no sign-in. The first time you publish, verify your email with an 8-digit code to create a free account. Use the same address next time.}}</p></details>
+<details><summary>{{我能直接把文件拖到这里吗？|Can I drop files here?}}@icon(plus)</summary><p>{{可以。拖入一个 HTML、网页文件夹或 ZIP，先查看本地预览。验证邮箱并确认公开后才上传。|Yes. Drop an HTML file, website folder or ZIP to preview it locally. Files are uploaded only after you verify your email and confirm public access.}} <a href="#upload">{{选择文件|Choose files}} @icon(arrow)</a></p></details>
+<details><summary>{{谁能看到我的网页？|Who can see my page?}}@icon(plus)</summary><p>{{发布后网页公开，任何人都可能打开。先用虚构资料练习，确认文件里没有密码、私密照片、真实住址或其他敏感信息。|Published pages are public. Practice with fictional content. Remove passwords, private photos, home addresses and other sensitive information before confirming.}}</p></details>
+<details><summary>{{哪些网页可以发布？|What can I publish?}}@icon(plus)</summary><p>{{拖拽适合静态网页，最多 500 个文件，解压后不超过 24 MB。Vite 项目可以先构建再拖入 dist 文件夹。Vite 源码、Node.js 或单模块 Go 项目请用 DeployPop 技能或 CLI。|Drop static sites here (up to 500 files and 24 MB unpacked). For Vite, build first and drop the dist folder. Use the DeployPop skill or CLI for Vite source, Node.js apps and single-module Go projects.}} <a href="https://github.com/deploypop/cli" target="_blank" rel="noopener">{{查看详细说明|Read the docs}} @icon(external)</a></p></details>
+</div></section>
+<section class="wrap rows" id="news">
+<h2>{{更新日志|Updates}}</h2>
+<div><time datetime="2026-12-28">{{2026 年 12 月 28 日|December 28, 2026}}</time>
+<h3>{{我的应用：访问统计、暂时下线、删除和独立域名|My apps: visits, pause, delete and custom domains}}</h3><p>{{已发布的网页可以看今日浏览和近七天趋势，暂时下线后再恢复，永久删除并释放名额，或者绑定自己的域名。|For a published page you can see today’s views and a seven-day trend, take it offline and restore it, delete it to free the slot, or connect your own domain.}}</p>
+<time datetime="2026-12-28">{{2026 年 12 月 28 日|December 28, 2026}}</time>
+<h3>{{一键修复，和 Skill 0.5.0|One-click fixes and Skill 0.5.0}}</h3><p>{{官网可以修正静态网页里写错的图片和样式路径。Skill 0.5.0 让本机的 Codex 或 Claude Code 修改项目并复检，每次上传仍由你在浏览器确认。|This site can fix wrong image and stylesheet paths in static pages. Skill 0.5.0 lets Codex or Claude Code on your computer edit the project and recheck it. You still approve every upload in your browser.}}</p>
+<time datetime="2026-12-28">{{2026 年 12 月 28 日|December 28, 2026}}</time>
+<h3>{{验证邮箱即可免费发布|Verify your email to publish for free}}</h3><p>{{首次登录自动注册。每个账号有 10 个静态网页名额和 1 个可带数据库的 Node.js 应用名额。|Your first sign-in creates your account. It includes 10 static sites and one Node.js app with an optional database.}}</p>
+<time datetime="2026-12-26">{{2026 年 12 月 26 日|December 26, 2026}}</time>
+<h3>{{CLI 和 Skill 0.3.0：发布前先检查网页|CLI and Skill 0.3.0: check your page before sharing}}</h3><p>{{预览时会提示缺失的图片、大小写不一致的文件名和只在本机能打开的地址。发布后，用你电脑上的 Chrome 按桌面和手机宽度检查首页。|Preview now flags missing images, capitalization mismatches and addresses that only work on your device. After publishing, Chrome on your computer checks the homepage at desktop and phone widths.}}</p>
+<time datetime="2026-12-25">{{2026 年 12 月 25 日|December 25, 2026}}</time>
+<h3>{{拖入网页，先看再发布|Preview your site before publishing}}</h3><p>{{拖入 HTML、文件夹或 ZIP，先在浏览器查看首页。核对文件并确认公开后即可上传。|Drop an HTML file, folder or ZIP for a local preview. You can then review the files and confirm public access to upload.}}</p>
+<a data-log target="_blank" rel="noopener">{{查看全部更新|All updates}} @icon(external)</a></div>
+</section></main>
+<footer class="wrap"><div class="closing"><h2>{{网页做好了，就发出去|Your page is ready. Send it.}}</h2><div><a class="dp-button" data-variant="primary" data-size="hero" href="#upload">{{拖入网页|Drop your page}}</a><a class="dp-button" data-size="hero" href="#install">{{Agent 使用指南|Agent guide}}</a></div></div><div class="footLinks"><button data-signup>{{邮箱免费注册|Free email signup}}</button><a href="#news">{{更新日志|Updates}}</a><a target="_blank" rel="noopener" href="https://github.com/deploypop">@icon(git) GitHub</a><a href="#top">{{回到顶部|Back to top}} @icon(up)</a></div><a class="wordmark" href="#top" aria-label="DeployPop">DeployPop</a></footer>
+<dialog id="modal" aria-labelledby="dialogName"><div class="bar"><b id="dialogName"></b><button class="language">@icon(globe) {{EN|中文}}</button><button class="closeButton" data-label="关闭|Close">@icon(close)</button></div><div id="panel"></div></dialog>
+@manage
+<script>/*js*/</script>
+</body></html>

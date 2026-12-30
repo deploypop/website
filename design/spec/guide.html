@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN" class="dp-ui" data-theme="dark">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeployPop · 界面设计规范 v0.2</title>
+<link rel="icon" href="@@logo@@"><style>@@css@@</style>
+<body>
+<header><a href="#start" class="brand"><img src="@@logo@@" alt="">DeployPop</a><span class="slash">/</span><strong>设计规范</strong><span id="version">v0.2</span><button class="dp-button" id="theme">切换浅色</button></header>
+<div class="layout">
+<nav aria-label="规范目录">
+ <small>产品行为</small><a href="#start">发布确认</a><a href="#journey">页面与导航</a>
+ <small>基础样式</small><a href="#colors">颜色</a><a href="#type">文字与间距</a>
+ <small>通用组件</small><a href="#actions">按钮与输入</a><a href="#loading">加载与反馈</a>
+ <small>交付</small><a href="#review">迭代检查</a>
+</nav>
+<main>
+<section id="start">
+ <div class="kicker">DEPLOYPOP UI　/　内部评审稿</div>
+ <h1>发布确认</h1>
+ <p class="lead">选好文件只进入本机预览。用户确认公开，且访问检查通过后，才显示分享网址。</p>
+ <div class="example dp-panel">
+  <div class="exampleTop"><strong>交互示例</strong><span>仅在本机模拟</span><button id="reset">重置 ↺</button></div>
+  <div class="stage">
+   <form id="publish" class="dp-panel" novalidate>
+    <h3>发布「日落跑道」</h3>
+    <label for="slug">网页地址前缀</label>
+    <input id="slug" class="dp-input" aria-describedby="where" value="sunset-run" autocomplete="off" maxlength="32" spellcheck="false">
+    <div id="where" class="dp-status" aria-live="polite"></div>
+    <label class="agree"><input type="checkbox" id="accept">我已确认文件可以公开，拿到链接的人都能打开。</label>
+    <button class="dp-button" data-size="form" data-variant="primary" id="send" disabled>模拟公开发布</button>
+    <div id="result" class="dp-status" role="status"></div>
+   </form>
+   <aside>
+    <small>模拟检查结果</small>
+    <div class="switch"><button aria-pressed="true" id="pass">通过</button><button aria-pressed="false" id="fail">失败</button></div>
+    <h3>试试这三个操作</h3>
+    <ol><li>输入 <code>www</code>，在错误字段下方查看原因。</li><li>恢复有效地址并勾选同意。再改地址，检查是否需要重新确认。</li><li>模拟失败，检查草稿能否保留。切回通过后重新确认。</li></ol>
+   </aside>
+  </div>
+ </div>
+</section>
+<section id="journey">
+ <h2>页面与导航</h2>
+ <div class="rows">
+ <article><b>官网</b><div>主操作直接打开文件选择器。桌面左右分栏，800 px 及以下先展示操作，再展示作品。选择器取消后焦点回到原按钮。<p>在 1280 × 720 和 390 × 844 下，选文件与试用示例都能直接点到。</p></div></article>
+ <article><b>登录与注册</b><div>有草稿先回草稿。没有作品先选文件，有作品回应用列表。在同一有效会话内只验证一次。<p>登录栏上限 340 px，注册栏 390 px。验证码支持粘贴、重发、错误和过期提示。</p></div></article>
+ <article><b>预览与发布</b><div>切换宽度保留预览内容。更换文件、目标、公开范围或网址后，撤销旧确认。<p>检查未完成时只提供查询进度。更新失败要分别交代本次结果和线上版本。</p></div></article>
+ <article><b>控制台</b><div>侧栏常驻，点击栏目立即选中。保留顶栏、焦点和滚动位置。只有用户主动折叠才收起。<p>宽度从大到小为 256、212、184、148、56 px。小于 560 px 时用图标和短标签，连续切换无需重新打开菜单。</p></div></article>
+ </div>
+</section>
+<section id="colors"><h2>颜色</h2><p>切换右上角主题可查看另一组色值。点击色块下的变量名选中变量。</p><div id="palette"></div></section>
+<section id="type"><h2>文字与间距</h2>
+ <p>英文和数字用 Geist，中文使用系统字体。网址、版本和技术值用 JetBrains Mono。</p>
+ <div class="rows" id="typeRows"></div>
+ <h3>间距</h3><div id="gaps"></div><p>同组图标和文字用 8 px，字段之间用 16 px，模块之间用 24 或 32 px。页面分区留 48 px。</p>
+</section>
+<section id="actions"><h2>按钮与输入</h2><p>一组动作只有一个主按钮。悬停、按下和键盘聚焦保留不同反馈。禁用时说明还缺什么。</p>
+ <div class="rows">
+ <article><b>官网主操作</b><div><span class="dp-button" data-variant="primary" data-size="hero">选择 HTML 或 ZIP</span><code class="metric"></code></div></article>
+ <article><b>表单</b><div><button type="button" id="focusField" class="dp-button" data-variant="primary" data-size="form">试填地址</button><code class="metric"></code></div></article>
+ <article><b>控制台</b><div><button type="button" class="dp-button" id="refresh">刷新示例</button><code class="metric"></code></div></article>
+ <article><b>字段报错</b><div><label for="name">网页地址前缀</label><input class="dp-input" id="name" value="www" aria-invalid="true" aria-describedby="reason" autocomplete="off"><div id="reason" class="dp-status" role="status"></div></div></article>
+ </div>
+</section>
+<section id="loading"><h2>加载与反馈</h2><p>有可用缓存时立即显示。首次请求或主动刷新时，保留页面框架，只在等待数据的区域显示等宽等高的骨架。</p>
+ <div class="dp-panel"><div class="exampleTop"><strong>最近发布</strong><button id="reload">重新加载 ↻</button></div>
+ <div id="records"><div><code>v3</code><span>更新首页文件</span><span class="dp-status" data-tone="error">检查失败</span></div><div><code>v2</code><span>调整配速计算</span><span class="dp-status" data-tone="success">仍在线</span></div></div></div>
+ <p>演示使用本地计时。实际请求结束就移除骨架，切走后忽略旧响应。开启减少动态效果时保留静态占位。</p>
+</section>
+<section id="review"><h2>迭代检查</h2><p>评审前逐项核对。勾选仅在本页有效，刷新即清空。</p><div id="checks"></div><div id="total" role="status"></div></section>
+<footer>DeployPop　/　v0.2　·　2026-12-30　·　尚未接入正式站</footer>
+</main></div>
+<script>@@js@@</script><!-- @@notices@@ --></body></html>

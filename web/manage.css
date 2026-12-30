@@ -1,0 +1,213 @@
+#myApps{gap:6px;font-size:15px;white-space:nowrap}
+body:has(#review:not([hidden])):not(.published) #myApps{display:none}
+#desk,#appDetail{overscroll-behavior:contain;font-size:15px}
+#desk{width:100vw;height:100dvh;max-height:none;margin:0;border-radius:0;background:#fffbf4}
+.deskBar,.deskBar>div,.deskLead,.deskFilters,#deskTabs,#deskQuota,#deskQuota>div,.appRowName,.rowButtons,#appMeta,#appActions,#appShare,.nameOptions,.nameLine,#revisions>div,.filePick,#deskCodeForm>div{display:flex;align-items:center}
+.deskBar{justify-content:space-between;gap:12px;padding:20px 6%;border-bottom:1px solid var(--line)}
+.deskBar>div{gap:22px}
+.deskBar .brand{font-size:25px}
+#deskClose,#appClose,#deskReload{height:40px;width:40px;flex:none;border:1px solid var(--line);border-radius:50%;background:white}
+.deskBody{width:min(1060px,90%);margin:auto;padding:clamp(32px,6vh,70px) 0 60px}
+#deskAuth{max-width:430px;margin:4vh auto 0;text-align:center}
+.deskStamp{display:inline-grid;place-items:center;font-size:32px;background:#ffe8ce;border-radius:22px;color:#cb4413;width:76px;height:76px;transform:rotate(-6deg);margin:0 auto 24px}
+#deskAuth p,#deskIdentity,#desk small,#appDetail p,#appDetail small,#deskFoot{color:var(--muted)}
+#deskAuth p{margin:15px 0}
+#deskAuth form{padding:28px;text-align:left;background:white;border:1px solid var(--line);border-radius:20px;margin:24px 0 12px}
+#deskAuth label{font-weight:680}
+#deskAuth input,.nameLine,#appManual{background:white;display:block;width:100%;border:1px solid #d9d2c9;padding:12px 15px;font:inherit;font-size:16px;border-radius:12px;margin:8px 0 15px;min-width:0}
+#deskAuth .pill{width:100%}
+#deskCodeForm>div{margin-top:16px;justify-content:space-between;font-size:14px}
+#deskMessage,#appMessage{margin:18px auto 0;color:#126645;text-align:center;overflow-wrap:anywhere}
+#desk .bad,#appDetail .bad,.nameResult.bad{color:#af340e}
+.deskLead{justify-content:space-between;gap:10px;margin-bottom:28px}
+.deskLead>div{min-width:0;overflow-wrap:anywhere}
+#deskIdentity{margin-top:6px;font-size:14px}
+#deskQuota{gap:0;flex-wrap:wrap;margin-bottom:40px}
+#deskQuota>div{font-size:14px;color:var(--muted);gap:10px;padding-right:24px}
+#deskQuota b{font-weight:720;color:var(--ink)}
+#deskQuota meter{height:10px;width:72px;appearance:none;background:none}
+#deskQuota meter::-webkit-meter-bar{background:#eee6d9;border:none;height:5px;border-radius:8px}
+#deskQuota meter::-webkit-meter-optimum-value{background:var(--orange);border-radius:8px}
+.deskFilters{gap:12px;margin-bottom:17px}
+#deskTabs{margin-right:auto;gap:4px}
+#deskTabs button{height:40px;padding:0 17px;border-radius:30px;color:#645b52}
+#deskTabs [aria-pressed=true]{color:white;background:#26241f}
+.deskFilters label{display:flex;align-items:center;gap:8px;padding:0 14px;border-radius:12px;height:42px;background:white;border:1px solid var(--line);color:#766f65}
+.deskFilters label:focus-within,.nameLine:focus-within{outline:2px solid #25629a}
+#deskFind,.nameLine input{min-width:0;font:inherit;background:transparent;outline:0;border:0;width:100%;padding:0}
+#deskRows{border:1px solid var(--line);border-radius:22px;background:white;box-shadow:0 16px 48px -24px #7a4f2321}
+.appRow{display:grid;grid-template-columns:minmax(0,1fr) 15% 8% 19%;align-items:center;gap:16px;padding:22px 3%}
+.appRow+.appRow{border-top:1px solid #eee8de}
+.appRowName{gap:16px;min-width:0;justify-content:flex-start}
+.appRowName>span{min-width:0}
+.appRowName b,.appRowName small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.appRowName b{font-size:18px;font-weight:720;letter-spacing:-.025em}
+.appRowName small{font:400 12.5px/1.8 jetbrains-mono,monospace}
+.appRowName i{flex:none;display:grid;place-items:center;background:#ffead0;color:#b94911;font:750 22px/1 manrope,notosanssc,sans-serif;width:52px;height:52px;border-radius:16px}
+.appRowName i[data-color="1"]{background:#dff1e8;color:#136042}
+.appRowName i[data-color="2"]{background:#e0ecfa;color:#29558a}
+.appRowName i[data-color="3"]{background:#eee6fc;color:#7443a1}
+.appRowName i[data-color="4"]{background:#fce2e2;color:#ad3c48}
+.rowState small{display:block;font-size:12px;margin-top:4px}
+.stateTag{font-size:13px;display:inline-flex;gap:7px;align-items:center;color:#6f6558;font-weight:620}
+.stateTag:before{content:'';width:8px;height:8px;background:currentColor;border-radius:50%}
+.stateTag[data-kind=running]{color:#127553}
+.stateTag[data-kind=failed],.stateTag[data-kind=unhealthy],.stateTag[data-kind=working]{color:#bb490f}
+.rowVersion{font:14px jetbrains-mono,monospace;color:var(--muted)}
+.rowButtons{gap:18px;justify-content:flex-end;font-size:14px;white-space:nowrap}
+.rowButtons button,.filePick button,#appEdit{border:1px solid var(--line);background:white;border-radius:30px;padding:8px 18px}
+.rowButtons button:hover,.filePick button:hover,#appEdit:hover{border-color:#e7986a;color:#b83000}
+#deskFoot{display:block;margin:17px 6px;font-size:13px}
+.emptyRows{padding:62px 20px;text-align:center}
+#appDetail{width:min(555px,100%);height:100dvh;max-height:none;margin:0 0 0 auto;border-radius:24px 0 0 24px;background:#fffdf9;overflow-wrap:anywhere}
+#appBack svg{transform:rotate(180deg)}
+.appBody{padding:32px 7% 64px}
+#appName{font-size:29px;overflow-wrap:anywhere}
+#appMeta,#appActions,.filePick{gap:10px 14px;flex-wrap:wrap;margin:13px 0 20px}
+#appOpen{font:14px/1.6 jetbrains-mono,monospace;text-decoration:underline;text-underline-offset:3px;justify-content:flex-start;max-width:100%}
+#appOpen span{min-width:0}
+#appDetail h3{font-size:18px;margin-bottom:12px}
+#appHistory,#domainSettings,#appUpdate{border-top:1px solid var(--line);margin-top:26px;padding-top:24px}
+#appShare{gap:18px;flex-wrap:wrap;background:#edf8ef;color:#166947;border-radius:16px;padding:16px}
+#appShare>div{flex:1;min-width:150px}
+#appShare strong{display:block}
+#appShare button,#resumeUpdate{margin:8px 12px 0 0;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+#appQR{width:135px;height:135px;image-rendering:pixelated}
+#revisions>div{padding:11px 0;gap:18px}
+#revisions strong{margin-left:auto;font-size:13px;color:#16714a}
+#editReview label{display:flex;align-items:flex-start;gap:8px;margin:15px 0}
+#editFiles{max-height:180px;overflow:auto}
+#editWarnings{color:#a23c0d}
+#publishChoice{border-block:1px solid var(--line);padding:16px 0;margin:16px 0}
+#publishChoice label{margin-top:14px;font-weight:470}
+.nameLine{display:flex;gap:2px;padding:11px 12px;margin:10px 0 7px}
+.nameLine input{font-weight:650}
+.nameLine span{flex:none;color:#776c62;font-size:14px}
+.nameOptions{justify-content:space-between;font-size:13px;color:#a9370d}
+.nameOptions button{min-height:34px}
+.nameResult{display:block;font-size:13px}
+.nameResult.good{color:#166947}
+#bindDomain{margin-top:12px}
+@media(max-width:1050px){header nav{display:none}.rowButtons{gap:12px}.rowButtons button{padding-inline:12px}}
+@media(max-width:820px){
+ .appRow{grid-template-columns:1fr auto;gap:10px;padding:18px}
+ .appRowName{grid-column:1/-1;gap:12px}.rowVersion{display:none}.rowState{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+ .appRowName b{font-size:16px}.appRowName small{font-size:12px}
+ .deskFilters{flex-wrap:wrap;gap:10px}.deskFilters label{flex:1;min-width:0}
+ #deskTabs{width:100%;order:2}#deskTabs button{font-size:14px;padding-inline:13px}
+ #deskQuota{margin-bottom:22px;gap:14px}#deskQuota>div{display:block;padding:0;flex:1;font-size:12px}#deskQuota b,#deskQuota meter{display:block;width:100%}
+ #deskQuota b{font-size:17px;margin-top:2px}
+ .deskLead .pill{font-size:14px;padding:0 15px;height:42px}
+ .deskBar{padding:15px 5%}.deskBar>div{gap:12px}.deskBar .brand{font-size:21px}
+ #deskIdentity{font-size:12px}.deskBody{padding-top:24px}
+ #deskExit{font-size:13px}
+ .deskLead{align-items:flex-start;margin-bottom:20px}
+ #deskClose,#appClose{width:32px;height:32px}
+ .appBody{padding:24px 6% 48px}
+ #deskFind{font-size:16px}
+}
+@media(max-width:650px){
+ header .tools a[href="#upload"]{display:none}
+ #myApps{font-size:14px}#myApps svg{display:none}
+ .published #myApps{font-size:12px}
+ .published #publishAnother{padding:0 10px;gap:4px;font-size:12px}
+ .published .tools{gap:11px}
+ .published .brand{font-size:20px}
+ .published #publishAnother svg{display:none}
+ #appDetail{border-radius:0}
+ #appActions .pill{padding-inline:15px;font-size:14px}
+ .nameLine span{font-size:12px}
+}
+@media(max-width:389px){
+ .published header .brand img,.deskBar .brand img{display:none}
+ .published header .brand{font-size:18px}
+ .published .tools{gap:8px}
+ #deskTabs button{padding-inline:9px;font-size:13px}
+ .appRow{padding:14px}
+ .deskLead .pill svg{display:none}
+}
+#appTraffic{border-top:1px solid var(--line);margin-top:26px;padding-top:21px;font-size:14px;font-variant-numeric:tabular-nums}
+#appTraffic h3{margin:0}
+.trafficLine,.trafficToggle,.trafficStrip,.trafficLegend,.trafficLegend span{display:flex;align-items:center}
+.trafficLine{justify-content:space-between;flex-wrap:wrap;gap:6px}
+#trafficRefresh{gap:6px;font-size:13px;min-height:36px;color:#a63e0b}
+#trafficRefresh svg{width:16px}
+.trafficMetrics{display:grid;margin:13px 0 21px;background:#f6f2eb;border-radius:15px;padding:15px 0}
+.trafficMetrics>div{padding:0 12%;display:flex;flex-direction:column;justify-content:space-between}
+.trafficMetrics>div+div{border-left:1px solid #e2dcd3}
+.trafficMetrics strong{display:block;font:750 25px/1.3 manrope,notosanssc,sans-serif;letter-spacing:-.04em;margin-top:4px}
+.trafficMetrics>div:first-child strong{color:#c4450b}
+#appTraffic small,.trafficLegend,#appTraffic details{font-size:12px}
+.trafficToggle{background:#f2eee7;border-radius:20px;padding:3px}
+.trafficToggle button{padding:6px 11px;min-height:28px;font-size:12px;border-radius:20px;color:var(--muted)}
+.trafficToggle [aria-pressed=true]{background:white;color:#26221d;box-shadow:0 1px 4px #4227041c}
+.trafficChart{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin:12px 0 4px;text-align:center}
+.trafficChart>*{display:flex;gap:0;min-width:0;flex-direction:column;justify-content:end;align-items:center;min-height:128px;font-size:12px}
+.trafficChart button{border-radius:8px;font-weight:inherit}
+.trafficChart button:hover{background:#fff7ed}
+.trafficChart [aria-pressed=true]{background:#fff0df;color:#92340c;box-shadow:inset 0 0 0 1px #f1a36d}
+.trafficChart b,.trafficMetrics strong{overflow-wrap:anywhere;max-width:100%}
+.trafficMetrics{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr)}
+.trafficHint{display:block;text-align:center;color:var(--muted)}
+.trafficDevices{margin-top:16px}
+.trafficReset{font-size:13px;color:#a63e0b;min-height:32px}
+.trafficSummary{font-size:13px;margin:3px 0}
+.trafficChart i{width:52%;border-radius:5px 5px 0 0;margin-top:5px;background:#ffbe91}
+.trafficChart small{border-top:1px solid var(--line);padding-top:7px;width:100%}
+.trafficChart>*:last-child i,#appTraffic .mobile{background:#f46221}
+#appTraffic .trafficChart>*:last-child small{font-weight:700;color:#b84109}
+.trafficStrip{border-radius:8px;overflow:hidden;height:9px;margin:10px 0}
+.trafficStrip i{height:100%}
+#appTraffic .desktop{background:#296f64}
+#appTraffic .other{background:#aa9d88}
+.trafficLegend{gap:5px 16px;flex-wrap:wrap}
+.trafficLegend i{width:8px;height:8px;margin-right:6px;border-radius:50%}
+#appTraffic details,#appTraffic p{margin-top:14px;color:var(--muted);line-height:1.7}
+#appTraffic details{border:0;padding:0}
+#appTraffic summary{cursor:pointer;font-size:13px;letter-spacing:normal;font-weight:550;min-height:34px;gap:8px}
+#appTraffic summary::after{content:'+';font-size:18px}
+#appTraffic details[open] summary::after{content:'−'}
+#trafficStatus:not(:empty){display:block;margin-top:6px}
+@media(max-width:430px){
+ .trafficMetrics>div{padding:0 7%}
+ .trafficMetrics strong{font-size:21px}
+ .trafficChart>*,#appTraffic small,.trafficLegend{font-size:11px}
+ .trafficLegend{gap:6px 11px}
+}
+#deleteArea{border-top:1px solid var(--line);margin-top:26px;padding-top:16px}
+#deleteStart,#deleteStatus{color:#ab3022}
+#deleteStart{min-height:44px;font-size:15px}
+#deletePanel{background:#fff6f1;border:1px solid #f1c4b6;border-radius:16px;padding:18px;overflow-wrap:anywhere;font-size:14px}
+#deletePanel h3{margin:0 0 12px}
+#deletePanel small{display:block;color:#694740;font-size:13px}
+#deletePanel p,#deleteBusy{margin:12px 0;line-height:1.65}
+#deleteStatus:empty{display:none}
+#deleteWarning{display:flex;gap:9px;align-items:flex-start;color:#912c1c;margin-bottom:16px;font-weight:620}
+#deleteData{width:18px;height:18px;margin:3px 0 0;flex:none;accent-color:#a8291d}
+#deleteText{display:block;border:1px solid #c9b5ae;background:white;width:100%;border-radius:10px;font:inherit;font-size:16px;padding:10px 12px;margin-top:6px}
+.deleteButtons{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:14px}
+.deleteButtons .pill{padding:10px 16px;font-size:14px;min-height:44px}
+#deleteConfirm{background:#a7281d;color:white;border-color:#a7281d}
+@media(max-width:380px){.deleteButtons .pill{width:100%}}
+
+#heldAddress{font:14px/1.6 jetbrains-mono,monospace;overflow-wrap:anywhere;color:var(--muted)}
+#accessBox{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap;margin:16px 0;padding:14px 16px;background:#f6f2eb;border-radius:14px;font-size:14px;line-height:1.6}
+#accessHint{flex:1 1 240px}
+#accessAction{border:1px solid var(--line);background:white;border-radius:24px;min-height:40px;padding:7px 16px}
+#accessAction:hover{border-color:#e7986a}
+#accessAction[data-action=resume]{background:#24201c;color:white}
+.stateTag[data-kind=pause_failed],.stateTag[data-kind=resume_failed]{color:#b83000}
+
+#customDomain{border-top:1px solid var(--line);margin-top:26px;padding-top:24px}
+#customDomain p{line-height:1.6;margin:10px 0 16px}
+#customHost{display:block;width:100%;border:1px solid #d9d2c9;border-radius:12px;background:white;padding:12px 14px;font-size:16px;margin:6px 0 14px}
+#domainName{margin-right:12px}
+#domainVisit,#domainRemove,.dnsRecord button{font-weight:600;color:#ac370d}
+#domainVisit svg{width:15px;height:15px;vertical-align:middle}
+#customDomain summary{cursor:pointer;font-size:14px;font-weight:600;padding:12px 0}
+#domainRemove{margin-left:16px;padding:10px 0}
+.dnsRecord{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px}
+.dnsRecord>div{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 8px;margin-top:8px}
+.dnsRecord code{grid-column:1/-1;grid-row:2}.dnsRecord button{grid-column:2;grid-row:1}
+.dnsRecord code{font-size:13px;user-select:all;line-height:1.5}
+.dnsRecord button{min-height:32px;font-size:13px}
