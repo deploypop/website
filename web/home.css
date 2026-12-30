@@ -151,7 +151,7 @@ footer .wordmark:hover{color:var(--dp-quiet)}
 .walkthrough .composerTop a{display:none}
 main>section.wrap .composerTop h2{font:var(--dp-section)}
 .keep .chip,#cli .chip{color:var(--dp-ink)}
-body #review,#desk:has(#deskAuth:not([hidden])){
+body #review,#desk:has(#deskAuth:not([hidden])),body:not(.signedIn) #desk:has(#deskOpening:not([hidden])){
  color-scheme:inherit;--ink:var(--dp-ink);--line:var(--dp-line);--muted:var(--dp-quiet);
  --hover:var(--dp-link);--focus:var(--dp-focus);color:var(--ink);background:var(--dp-page)
 }
@@ -173,6 +173,7 @@ body #review :is(.checks,.repairBox){
 body #review :is(.checks[data-status=pass],.repairBox[data-fixed=true]){--tone:var(--dp-success)}
 body #review :is(.nameResult.bad,#flowMessage:not(.info)),#desk:has(#deskAuth:not([hidden])) .bad{color:var(--dp-error)}
 body #review :is(.nameResult.good,#flowMessage.info){color:var(--dp-success)}
+#desk:has(#deskOpening:not([hidden])) :is(.language,#deskClose),
 #desk:has(#deskAuth:not([hidden])) :is(.language,#deskMessage:not(.bad),.deskStamp,#deskClose){
  color:var(--dp-quiet);background:transparent
 }

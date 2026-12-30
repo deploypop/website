@@ -117,7 +117,7 @@ el('useRandom').onchange=()=>{
   for(const id of ['editFile','editDir'])el(id).value=''
   for(const id of ['editReview','appUpdate','resumeUpdate','appLive','appHistory'])visible(id,false)
  }
- function clearDesk(){
+ function clearDesk(showAuth=true){
   epoch++
   deskLink=''
   el('deskEmail').readOnly=false
@@ -133,7 +133,8 @@ el('useRandom').onchange=()=>{
   for(const id of ['deskIdentity','deskRows','deskQuota','deskFoot','deskMessage'])el(id).replaceChildren()
   for(const id of ['deskEmail','deskCode','deskFind'])el(id).value=''
   for(const id of ['deskList','deskExit','deskCodeForm'])visible(id,false)
-  visible('deskAuth',true)
+  visible('deskOpening',false)
+  visible('deskAuth',showAuth)
   visible('deskEmailForm',true)
   wait(false)
  }
@@ -165,7 +166,7 @@ el('useRandom').onchange=()=>{
   catch(e){if(n===epoch)alertError(e)}
   finally{if(n===epoch)wait(false)}
  }
- function closeDesk(){clearDesk();desk.close()}
+ function closeDesk(){clearDesk(false);desk.close()}
  el('deskClose').onclick=el('deskHome').onclick=closeDesk
  desk.oncancel=e=>{e.preventDefault();closeDesk()}
  detail.oncancel=e=>{e.preventDefault();if(!pending)back()}
@@ -213,19 +214,38 @@ el('useRandom').onchange=()=>{
  }
  providerButtons('deskProviders',social)
  providerButtons('linkProviders',social)
+ function restoreDesk(){
+  run(async alive=>{
+   visible('deskUnavailable',false)
+   visible('deskLoading',true)
+   let restored
+   try{restored=await resume('manage',alive)}
+   catch{
+    if(!alive())return
+    visible('deskLoading',false)
+    visible('deskUnavailable',true)
+    setTimeout(()=>{if(alive()&&!pending)el('deskRetry').focus()},0)
+    return
+   }
+   if(!alive())return
+   visible('deskOpening',false)
+   if(restored)return openAccount(restored,alive)
+   visible('deskAuth',true)
+   setTimeout(()=>{if(alive()&&!pending)el('deskEmail').focus()},0)
+  })
+ }
+ el('deskRetry').onclick=restoreDesk
  el('myApps').onclick=()=>{
-  if(busy||submitted&&phase!=='shared')return
-  desk.showModal()
-  desk.scrollTop=0
-  if(!hasPublishService){
+  if(desk.open||busy||submitted&&phase!=='shared')return
+  visible('deskAuth',!hasPublishService)
+  visible('deskOpening',hasPublishService)
+  if(hasPublishService)restoreDesk()
+  else{
    visible('deskEmailForm',false)
    mainText(t('离线版不能登录，请打开正式官网。','Sign-in requires the live website.'))
-  }else run(async alive=>{
-   const restored=await resume('manage')
-   if(!alive())return
-   if(restored)return openAccount(restored,alive)
-   setTimeout(()=>{if(alive())el('deskEmail').focus()},0)
-  })
+  }
+  desk.showModal()
+  desk.scrollTop=0
  }
  el('deskEmailForm').onsubmit=e=>{
   e.preventDefault()

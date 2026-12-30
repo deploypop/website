@@ -17,15 +17,23 @@ async function readIdentity(){
  }catch{} // Email sign-in remains usable when provider discovery fails.
 }
 const initialIdentity=hasPublishService?readIdentity():Promise.resolve()
-async function resume(purpose){
- await initialIdentity
+async function resume(purpose,alive=()=>true){
+ // My apps checks the device cookie directly, even if the homepage lookup
+ // is still pending or a different tab has signed in since it completed.
+ if(purpose==='publish')await initialIdentity
  if(leaving)await leaving
- if(!signedEmail)return
+ if(!alive()||(purpose==='publish'&&!signedEmail))return
  try{
   const result=await post('resume',{purpose},'')
+  if(!alive()){
+   post('close',{},result.session).catch(()=>{})
+   return
+  }
+  if(!result.session||!result.email)throw Error('unavailable')
   signedIn(result.email)
   return result
  }catch(e){
+  if(!alive())return
   if(['expired','unauthorized'].includes(e.message))signedIn('')
   else throw e
  }

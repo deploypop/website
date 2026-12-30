@@ -8,6 +8,10 @@ body:has(#review:not([hidden])):not(.published) #myApps{display:none}
 .deskBar .brand{font-size:25px}
 #deskClose,#appClose,#deskReload{height:40px;width:40px;flex:none;border:1px solid var(--line);border-radius:50%;background:white}
 .deskBody{width:min(1060px,90%);margin:auto;padding:clamp(32px,6vh,70px) 0 60px}
+#deskOpening p{margin:var(--dp-gap-2) 0 var(--dp-gap-6);color:var(--muted);font:var(--dp-body)}
+#deskLoading>div{display:grid;gap:var(--dp-gap-4)}
+#deskLoading .dp-skeleton{height:var(--dp-form);background:var(--line)}
+#deskLoading .dp-skeleton:first-child{height:var(--dp-gap-4);width:min(70%,320px);margin-bottom:var(--dp-gap-4)}
 #deskAuth{max-width:430px;margin:4vh auto 0;text-align:center}
 .deskStamp{display:inline-grid;place-items:center;font-size:32px;background:#ffe8ce;border-radius:22px;color:#cb4413;width:76px;height:76px;transform:rotate(-6deg);margin:0 auto 24px}
 #deskAuth p,#deskIdentity,#desk small,#appDetail p,#appDetail small,#deskFoot{color:var(--muted)}

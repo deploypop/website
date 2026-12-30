@@ -5,7 +5,18 @@
   <button id="deskClose" data-label="返回官网|Back to site">@icon(close)</button>
  </div></div>
  <div class="deskBody">
-  <div id="deskAuth">
+  <div id="deskOpening" hidden>
+   <h2>{{我的应用|My apps}}</h2>
+   <div id="deskLoading" role="status">
+    <p>{{正在打开我的应用…|Opening My apps…}}</p>
+    <div aria-hidden="true"><span class="dp-skeleton"></span><span class="dp-skeleton"></span><span class="dp-skeleton"></span></div>
+   </div>
+   <div id="deskUnavailable" hidden>
+    <p role="alert">{{暂时无法确认登录状态，请检查网络后重试。|Could not check your session. Check your connection and try again.}}</p>
+    <button id="deskRetry" class="dp-button" data-variant="primary">{{重试|Retry}}</button>
+   </div>
+  </div>
+  <div id="deskAuth" hidden>
    <span class="deskStamp">@icon(folder)</span>
    <h2 id="deskTitle">{{我的应用|My apps}}</h2>
    <p>{{登录或创建免费账号|Sign in or create a free account}}</p>

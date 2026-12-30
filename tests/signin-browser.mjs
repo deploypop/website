@@ -83,11 +83,84 @@ try{
  result='allow'
  await page.click('#deskProviders [data-provider=github]')
  await ui('deskList').waitFor()
+ // Hold the real bridge responses across multiple animation frames. The
+ // login form must never be painted while restoring an existing device.
  await page.keyboard.press('Escape')
+ const gates=new Map()
+ await page.route(origin+'/_publish/*',async route=>{
+  const op=new URL(route.request().url()).pathname.split('/').pop()
+  const gate=gates.get(op)
+  if(!gate)return route.fallback()
+  gates.delete(op)
+  const response=await route.fetch()
+  gate.hit()
+  await gate.wait
+  await route.fulfill({response})
+ })
+ function hold(op){
+  const gate={}
+  const hit=new Promise(resolve=>{gate.hit=resolve})
+  gate.wait=new Promise(resolve=>{gate.release=resolve})
+  gates.set(op,gate)
+  return {hit,release:gate.release}
+ }
+ const checkOpening=async()=>{
+  await ui('deskLoading').waitFor()
+  assert.equal(await ui('deskAuth').isVisible(),false)
+  assert.equal(await ui('deskList').isVisible(),false)
+  assert.equal(await ui('desk').getAttribute('aria-busy'),'true')
+  assert.ok(await ui('desk').evaluate(d=>d.scrollWidth<=d.clientWidth))
+ }
+ const identity=hold('identity')
  await page.reload()
+ await identity.hit
+ await page.evaluate(()=>{
+  window.loginFrames=0
+  const sample=()=>{
+   if(document.getElementById('desk').open&&document.getElementById('deskAuth').getClientRects().length)window.loginFrames++
+   requestAnimationFrame(sample)
+  }
+  sample()
+ })
+ const slow=hold('resume')
  await click('myApps')
+ await slow.hit
+ await checkOpening()
+ await page.keyboard.press('Escape')
+ assert.ok(await ui('myApps').evaluate(b=>b===document.activeElement))
+ const releaseOld=page.waitForResponse(origin+'/_publish/close')
+ await page.locator('header.siteNav .language').click()
+ const next=hold('resume')
+ await click('myApps')
+ await next.hit
+ slow.release()
+ await releaseOld
+ assert.match(await ui('deskLoading').innerText(),/Opening My apps/)
+ await checkOpening()
+ for(const width of [320,390,759,760,761,1280,1600]){
+  await page.setViewportSize({width,height:width===1280?720:844})
+  for(const theme of ['light','dark']){
+   await page.locator('html').evaluate((n,v)=>n.dataset.theme=v,theme)
+   await checkOpening()
+   if(width===390&&theme==='dark'||width===1280&&theme==='light')await page.screenshot({path:'dist/regression/opening-'+width+'.png'})
+  }
+ }
+ next.release()
+ await ui('deskList').waitFor()
+ identity.release()
+ assert.equal(await ui('deskIdentity').innerText(),email)
+ await click('deskClose')
+ await page.route(origin+'/_publish/resume',r=>r.fulfill({status:503,json:{error:'unavailable'}}),{times:1})
+ await click('myApps')
+ await ui('deskRetry').waitFor()
+ assert.equal(await ui('deskAuth').isVisible(),false)
+ assert.match(await ui('deskRetry').innerText(),/Retry/)
+ await click('deskRetry')
  await ui('deskList').waitFor()
  assert.equal(await ui('deskIdentity').innerText(),email)
+ assert.equal(await page.evaluate(()=>window.loginFrames),0)
+ await page.locator('#desk .language').click()
+ console.log('No sign-in flash during delayed identity, close/reopen, stale restore or retry')
  await page.click('#linkOptions summary')
  await page.click('#linkProviders [data-provider=google]')
  await ui('deskLink').waitFor()
